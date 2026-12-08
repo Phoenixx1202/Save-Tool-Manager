@@ -19,7 +19,7 @@ namespace SaveToolManager
         public bool importOnly; // Save sources without an installed application.
         public bool progressKnown;
         public PreviewFeatureSupport trophySupport, saveSupport;
-        public string coverPath,backgroundPath,trophyError;
+        public string coverPath,backgroundPath,trophyError,installationPath;
         public Platform.ConsoleTrophy[] trophies;
         public PreviewSlot[] saveSlots;
         public bool savesScanned;
@@ -28,7 +28,7 @@ namespace SaveToolManager
         public bool HasSaves { get { return saveSupport==PreviewFeatureSupport.Supported; } }
     }
     [Serializable] public class PreviewCatalog { public string mode; public PreviewGame[] games; }
-    public enum PreviewScreen { Library, Installed, Trophies, Saves, Backup, Restore }
+    public enum PreviewScreen { Library, Installed, Trophies, Saves, Backup, Restore, TrophyBackup, TrophyRestore }
     public sealed class PreviewSlot
     {
         public int number; public string name, kind, updated; public int megabytes=16;
@@ -127,7 +127,7 @@ namespace SaveToolManager
             scenery=Picture(root,"Scenery",0,0,1920,1080,backgrounds[selected],false);
             Picture(root,"Scenery shade",0,0,1920,1080,screen==PreviewScreen.Library?shade:detailShade,false);
             if(screen==PreviewScreen.Library)DrawLibrary();
-            else { DrawShell(); switch(screen){case PreviewScreen.Installed:DrawInstallation();break;case PreviewScreen.Trophies:DrawTrophies();break;case PreviewScreen.Saves:DrawSaves();break;case PreviewScreen.Backup:DrawBackup();break;case PreviewScreen.Restore:DrawRestore();break;} }
+            else { DrawShell(); switch(screen){case PreviewScreen.Installed:DrawInstallation();break;case PreviewScreen.Trophies:DrawTrophies();break;case PreviewScreen.Saves:DrawSaves();break;case PreviewScreen.Backup:case PreviewScreen.TrophyBackup:DrawBackup();break;case PreviewScreen.Restore:DrawRestore();break;case PreviewScreen.TrophyRestore:DrawTrophyRestore();break;} }
             Focus(focus??DefaultFocus());
             QueueConsoleArt();
             DrawNotification();
@@ -138,6 +138,7 @@ namespace SaveToolManager
             if(screen==PreviewScreen.Installed)return "launch";
             if(screen==PreviewScreen.Trophies)return Game.HasTrophies?"filter-"+filter:"back";
             if(screen==PreviewScreen.Saves)return slots.Length>0?"slot-"+slotIndex:"back";
+            if(screen==PreviewScreen.TrophyRestore)return "trophy-package-"+trophyPackageIndex;
             if(screen==PreviewScreen.Restore)return "backup-"+backupIndex;
             return "device-"+deviceIndex;
         }
@@ -196,6 +197,8 @@ namespace SaveToolManager
             if(MenuVisible){CloseMenu();return;}
             if(SortMenuOpen){Draw(sortReturnFocus);return;}
             if(confirming){CloseConfirmation();return;}
+            if(screen==PreviewScreen.TrophyRestore){filter=trophyReturnFilter;screen=PreviewScreen.Trophies;Draw("trophy-restore");return;}
+            if(screen==PreviewScreen.TrophyBackup){filter=trophyReturnFilter;screen=PreviewScreen.Trophies;Draw("trophy-backup");return;}
             if(screen==PreviewScreen.Backup||screen==PreviewScreen.Restore){checkedBackups.Clear();screen=PreviewScreen.Saves;Draw();return;}
             if(screen!=PreviewScreen.Library){screen=PreviewScreen.Library;Draw();return;}
             if(query.Length>0){query="";page=0;Draw();}else OpenExitConfirmation();
@@ -260,8 +263,12 @@ namespace SaveToolManager
             Rule(root,84,980,1752);
             Command("back","Voltar",circle,library?238:84,1010,Back);
             if(library){Command("details","Detalhes",cross,84,1010,OpenGame);Command("search-command","Buscar",triangle,380,1010,BeginSearch);Command("sort-command","Ordenar",square,530,1010,OpenSortMenu);MenuCommand();}
-            else if(screen==PreviewScreen.Trophies&&Game.HasTrophies)
+            else if(screen==PreviewScreen.Trophies&&Game.HasTrophies){
                 Command("reveal",reveal?"Ocultar novamente":"Revelar ocultos",square,238,1010,ToggleHiddenTrophies,250);
+                if(CanBackupTrophies)Command("trophy-backup-command","Backup de troféus",triangle,530,1010,OpenTrophyBackup,260);
+            }
+            else if(screen==PreviewScreen.TrophyRestore)Command("confirm-command","Confirmar",cross,238,1010,ReviewTrophyRestore);
+            else if(screen==PreviewScreen.TrophyBackup)Command("confirm-command","Confirmar",cross,238,1010,BeginTrophyBackup);
             else if(screen==PreviewScreen.Backup||screen==PreviewScreen.Restore||(screen==PreviewScreen.Saves&&Game.HasSaves&&slots.Length>0)){
                 Command("confirm-command","Confirmar",cross,238,1010,ConfirmSaveOperation);
                 if(screen!=PreviewScreen.Backup)Command("select-command","Selecionar",square,410,1010,ToggleSaveSelection,175);

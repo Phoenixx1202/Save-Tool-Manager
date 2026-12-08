@@ -84,7 +84,7 @@ namespace SaveToolManager.Platform
         }
         static bool Component(string name)=>!string.IsNullOrWhiteSpace(name)&&name.Length<=255&&name!="."&&name!=".."&&!name.Any(c=>char.IsControl(c)||c=='/'||c=='\\'||c==':');
         static string Resolve(string root,string path)=>ConsoleCatalog.At(root,path);
-        static void NoLinks(string root,string path)
+        internal static void NoLinks(string root,string path)
         {
             string full=Path.GetFullPath(path),basePath=Path.GetFullPath(root).TrimEnd(Path.DirectorySeparatorChar)+Path.DirectorySeparatorChar;
             var comparison=Path.DirectorySeparatorChar=='\\'?StringComparison.OrdinalIgnoreCase:StringComparison.Ordinal;
@@ -96,9 +96,9 @@ namespace SaveToolManager.Platform
                 current=Path.GetDirectoryName(current);if(current==null)break;
             }
         }
-        static string Stamp(string path){var f=new FileInfo(path);return f.Length+":"+f.LastWriteTimeUtc.Ticks;}
+        internal static string Stamp(string path){var f=new FileInfo(path);return f.Length+":"+f.LastWriteTimeUtc.Ticks;}
         static string Hex(byte[] bytes)=>BitConverter.ToString(bytes).Replace("-","").ToLowerInvariant();
-        static string Hash(string path,long expected,Action guard,Action<long> progress)
+        internal static string Hash(string path,long expected,Action guard,Action<long> progress)
         {
             using(var sha=SHA256.Create())using(var file=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read,1024*1024)){
                 var buffer=new byte[1024*1024];int n;long done=0;
@@ -146,7 +146,7 @@ namespace SaveToolManager.Platform
                     string path=Path.Combine(metaRoot,pair.Item1);NoLinks(root,path);
                     if(File.Exists(path)){if(new FileInfo(path).Length>16*1024*1024)throw new IOException("backup_metadata_limit");sources.Add(Tuple.Create(path,pair.Item2));}
                 }
-                long total=sources.Sum(s=>new FileInfo(s.Item1).Length),workTotal=checked(total*3),done=0;
+                long total=sources.Sum(s=>new FileInfo(s.Item1).Length),workTotal=checked(total*4),done=0;
                 var liveDevice=probe(device.index);
                 if(liveDevice==null)throw new IOException("backup_device_changed");
                 if(liveDevice.freeBytes>=0&&liveDevice.freeBytes<total+2*1024*1024)throw new IOException("backup_no_space");
@@ -182,7 +182,11 @@ namespace SaveToolManager.Platform
                         files.Add(new JObject{["file"]="param.sfo",["bytes"]=sfo.Length,["sha256"]=digest});total+=sfo.Length;
                     }
                 }
-                guard();foreach(var sourceFile in sources){var entry=files.First(e=>(string)e["file"]==sourceFile.Item2);if(Stamp(sourceFile.Item1)!=stamps[sourceFile.Item1]||Hash(sourceFile.Item1,(long)entry["bytes"],guard,null)!=(string)entry["sha256"])throw new IOException("backup_source_changed");}
+                guard();foreach(var sourceFile in sources){
+                    var entry=files.First(e=>(string)e["file"]==sourceFile.Item2);long size=(long)entry["bytes"];
+                    if(Stamp(sourceFile.Item1)!=stamps[sourceFile.Item1]||Hash(sourceFile.Item1,size,guard,n=>progress?.Invoke(done+n,workTotal))!=(string)entry["sha256"])throw new IOException("backup_source_changed");
+                    done+=size;
+                }
                 var manifest=new JObject{["format"]="SaveToolManager.EncryptedSave",["version"]=ps4?2:1,["platform"]=ps4?"PS4":"PS5",["createdUtc"]=DateTime.UtcNow.ToString("O"),["source"]=device.Name,
                     ["userId"]=slot.owner,["gameTitleId"]=gameId,["saveTitleId"]=slot.saveTitleId,["directoryName"]=slot.directoryName,["originalFileName"]=Path.GetFileName(source),
                     ["name"]=slot.name,["kind"]=slot.kind,["updated"]=slot.updated,["sourceModifiedUtc"]=File.GetLastWriteTimeUtc(source).ToString("O"),["detail"]=slot.detail,["metadataKnown"]=slot.metadataKnown,["files"]=files};

@@ -8,6 +8,7 @@ Back up your progress, restore an earlier copy, import saves into your current a
 
 - Browse installed PS5 games and homebrew with cover art, installation details, storage usage, and available playtime information.
 - View PS5 trophy progress, trophy grades, earned and pending trophies, and hidden trophy descriptions.
+- Back up PS5 trophies to Console or USB as a single ZIP and restore them to the current account, including another account or another PS5.
 - Browse PS4 and PS5 save containers and inspect their size, date, profile, and available descriptions.
 - Back up selected saves to the console or a connected USB drive.
 - Restore backups with a review screen and a separate confirmation.
@@ -22,7 +23,7 @@ PS4 support covers save management in **Saves**. **Installed** and **Trophies** 
 
 1. Use a PS5 with a compatible homebrew environment and Legacy/system access enabled.
 2. Install the Save Tool Manager PKG using your usual package installer.
-3. Sign in to the local profile that should own the saves, then launch the application.
+3. Sign in to the local profile that should own the saves or trophies, then launch the application.
 4. Connect your USB drive before opening the application if you plan to use USB backups or imports.
 
 The application creates its working directory at `/data/SaveToolManager/` after obtaining the required access.
@@ -95,7 +96,8 @@ Other local users' supported saves are discovered automatically. Do not move fil
 
 | Purpose | USB | Console |
 | --- | --- | --- |
-| Application backups | `USB:/SaveToolManager/backups/` | `/data/SaveToolManager/backups/` |
+| Save backups | `USB:/SaveToolManager/backups/` | `/data/SaveToolManager/backups/` |
+| PS5 trophy backups | `USB:/SaveToolManager/trophies/backups/<PPSA>/` | `/data/SaveToolManager/trophies/backups/<PPSA>/` |
 | External PS5 saves | `USB:/SaveToolManager/imports/PS5/<PPSA>/` | `/data/SaveToolManager/imports/PS5/<PPSA>/` |
 | External PS4 saves and Apollo ZIPs | `USB:/SaveToolManager/imports/PS4/<CUSA>/` | `/data/SaveToolManager/imports/PS4/<CUSA>/` |
 
@@ -211,6 +213,60 @@ Apollo ZIPs are limited to **512 MiB per archive**, **512 MiB of uncompressed co
 
 Nested archive collections, multi-slot ZIPs, loose decrypted folders, and incomplete image/key pairs are not supported. Importing does not convert regions, game versions, or game-specific save formats.
 
+## Back up PS5 trophies
+
+Trophy backups are separate from save backups. Backup is available when the current profile has verified earned trophies for the game.
+
+1. Close the game and open **Trophies**.
+2. Select the game and choose **Back up trophies**, or press **Triangle**.
+3. Use **L1 / R1** to choose **Console** or **USB**.
+4. Select the destination device, review the available space, and press **X**.
+5. Keep the device connected and wait for the completion notification. **Circle** cancels an operation in progress.
+
+The application creates one ZIP for the game's associated trophy sets, preserving earned and locked states and achievement dates. It verifies the backup before marking it complete. Backing up does not change the original trophy progress.
+
+| Destination | Folder |
+| --- | --- |
+| Console | `/data/SaveToolManager/trophies/backups/<PPSA>/` |
+| USB | `USB:/SaveToolManager/trophies/backups/<PPSA>/` |
+
+### Share a trophy backup
+
+Send the **original ZIP created by Save Tool Manager**. Do not extract it, edit its contents, or wrap it in another ZIP. No save files or account folder need to be sent with it.
+
+On the receiving USB, place the ZIP directly inside the matching game's title folder:
+
+```text
+SaveToolManager/
+└── trophies/
+    └── backups/
+        └── PPSA12345/
+            └── <trophy-backup>.zip
+```
+
+Replace `PPSA12345` with the actual game's title ID and keep the generated ZIP filename. To transfer a Console backup, copy its complete ZIP from the Console folder above into this USB structure. Trophy ZIPs belong in `trophies/backups/`, separate from save backups and import folders.
+
+## Restore PS5 trophies between accounts and consoles
+
+Backups from all source accounts are listed together. Restoration uses the **currently selected destination account**, regardless of which account created the backup. The same flow works on the original PS5 or another PS5.
+
+1. On the destination PS5, install the matching game and switch to the account that should receive the trophies.
+2. **Open the game once in that account** to register its trophy list, then close the game completely. No earned trophies are required on the destination account.
+3. Connect the USB containing the trophy ZIP, or use a backup already stored on Console.
+4. Open **Trophies**, select the game, and choose **Restore trophies**.
+5. Use **L1 / R1** to select **All**, **Console**, or **USB**, then choose the backup with the directional pad.
+6. Press **X** and review the source backup, destination account, and current and restored trophy counts.
+7. Confirm the restoration and wait for completion. **Circle** leaves the confirmation without changing progress.
+8. Exit Save Tool Manager, restart the PS5, and check the trophies and game in the destination account.
+
+**Restoration replaces that game's trophy progress; it does not merge achievements.** The backup is adapted to the destination account while preserving the backed-up earned/locked states and dates. A safety copy of the previous destination progress is retained on Console. The original ZIP remains unchanged; restoring to a different account does not change the source account.
+
+The game's registered trophy sets and catalog must match the backup. Missing registrations, incompatible trophy data, or an incomplete archive stop the operation. Renaming the title folder does not convert a trophy backup to another game or region.
+
+Restoration has been tested between accounts on the same PS5 and via USB to another PS5. In the cross-console test, the trophies remained after restarting the destination PS5 and opening the game again. Compatibility with every game or firmware is not implied by these tests. PSN synchronization and trophy-level recalculation have not been validated. PS4 trophy backup and restoration are not included.
+
+If restoration reports a recovery problem, keep the original ZIP and the application's local data, and retain `/data/SaveToolManager/trophies.log` for troubleshooting before opening the game.
+
 ## User status and activation
 
 Press **Options** in the main library to open **User Status**.
@@ -224,6 +280,8 @@ The application's version is shown in the lower-right corner of this panel.
 | Problem | What to check |
 | --- | --- |
 | A USB save does not appear | Check the exact folder structure, title ID, filename, and required key or manifest. Connect the drive before reopening the app. |
+| A trophy backup does not appear | Keep the original ZIP directly in `SaveToolManager/trophies/backups/<PPSA>/` and select the matching game. |
+| Trophy restoration asks for registration | Open the game once in the destination account, then close it completely and retry. No earned trophies are required. |
 | A newly imported save is not applied in the game | Import prepares a Console backup. Complete the separate Restore confirmation. |
 | A deleted slot cannot be restored | Its backup may lack the metadata required to register it. A supported complete Apollo PS4 export can create a missing slot automatically. |
 | Import says the local loader is unavailable | Enable the local ELF loader on port 9021, then retry. |
@@ -245,6 +303,9 @@ Save Tool Manager benefits from the work and shared research of these developers
 | **n0llptr** — [PlayStation 5 Save Mounter](https://github.com/n0llptr/Playstation-5-Save-Mounter) | PS4 image/key handling and mounting references on PS5. |
 | **John Törnblom and ps5-payload-dev contributors** — [OffAct](https://github.com/ps5-payload-dev/offact) and [ps5-payload-dev](https://github.com/ps5-payload-dev) | Offline account activation and the PS5 payload/runtime ecosystem. |
 | **idlesauce** — [ps5-remoteplay-get-pin](https://github.com/idlesauce/ps5-remoteplay-get-pin) | Reference for mapping local users to account registry entries. |
+| **kiikeep** — [KIK-Trophy](https://github.com/kiikeep/KIK-Trophy) | PS5 trophy backup, account adaptation, and trophy data preservation research. |
+| **phantomptr** — [ps5upload](https://github.com/phantomptr/ps5upload) | Trophy file handling and replacement references. |
+| **heydemoura** — [ps5-trophy-share](https://github.com/heydemoura/ps5-trophy-share) | Trophy backup format and portability research. |
 | **SQLite authors** — [SQLite](https://www.sqlite.org/) | Database engine used for save registration. |
 | **Rasmus Andersson and the Inter Project Authors** — [Inter](https://github.com/rsms/inter) | Typography used in the interface prototype. |
 
@@ -260,5 +321,3 @@ Upstream projects retain their respective authorship and licenses. The included 
 <img width="1918" height="1079" alt="image" src="https://github.com/user-attachments/assets/812039d0-dde8-44c5-a3a0-91c54b48ed28" />
 
 <img width="1918" height="1079" alt="image" src="https://github.com/user-attachments/assets/4ee91b99-32b5-4412-9a7e-39269971e0e8" />
-
-

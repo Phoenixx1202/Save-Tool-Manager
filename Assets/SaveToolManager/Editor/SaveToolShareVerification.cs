@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
 using System.IO.Compression;
 using System.Linq;
 using System.Text;
@@ -36,7 +37,17 @@ namespace SaveToolManager.Editor
                 Put(ConsoleCatalog.At(root,"/user/home/00001234/"+(ps4?"savedata_meta/user/":"savedata_prospero_meta/user/")+game+"/sce_bu_"+dir+".sfo"),Metadata(ps4,dir,owner,123456));
                 return new PreviewSlot{owner=owner,saveTitleId=game,directoryName=dir,imagePath=path,bytes=image.Length,name="Progress "+i,kind=ps4?"Save do PS4":"Save do PS5"};
             }).ToArray();
-            string archive=ConsoleBackup.ExportShare(root,game,slots,usb,probe,CancellationToken.None,()=>{});
+            var progress=new List<long>();bool internalCopy=false,earlyCompletion=false;long progressTotal=0;
+            string staging=ConsoleCatalog.At(root,"/data/SaveToolManager/export-work");
+            string archive=ConsoleBackup.ExportShare(root,game,slots,usb,probe,CancellationToken.None,()=>{},(n,t)=>{
+                progress.Add(n);if(progressTotal!=0&&progressTotal!=t)throw new Exception("ZIP progress denominator changed");progressTotal=t;
+                internalCopy|=Directory.Exists(staging)&&Directory.GetFiles(staging,"save.img",SearchOption.AllDirectories).Length>0;
+                if(n==t)earlyCompletion=!Directory.GetFiles(ConsoleCatalog.At(root,"/mnt/usb0/SaveToolManager/exports"),"*.zip").Any()||Directory.GetDirectories(staging).Any();
+            });
+            check(internalCopy&&Directory.Exists(staging)&&!Directory.GetDirectories(staging).Any(),prefix+"USB export stages verified snapshots internally and cleans them");
+            check(progress.Count>10&&progress.First()==0&&progress.Last()==progressTotal&&progress.Zip(progress.Skip(1),(a,b)=>a<=b).All(v=>v)&&!earlyCompletion,
+                prefix+"whole-operation progress is monotonic across slots and reaches 100 only after verification/publication");
+            check(progress.Any(n=>n>650000&&n<825000)&&progress.Any(n=>n>825000&&n<1000000),prefix+"ZIP writing and full readback have separate progress ranges");
             string exports=Path.GetDirectoryName(archive);
             check(File.Exists(archive)&&Directory.GetFiles(exports).Length==1&&!Directory.GetDirectories(exports).Any(),prefix+"two slots publish one verified ZIP and clean private staging");
             check(slots.All(s=>File.ReadAllBytes(s.imagePath).SequenceEqual(image))&&!Directory.Exists(ConsoleCatalog.At(root,"/mnt/usb0/SaveToolManager/backups")),prefix+"export keeps live saves unchanged and does not create extra backup folders");
@@ -70,10 +81,30 @@ namespace SaveToolManager.Editor
                 bool cancelled=false;try{ConsoleBackup.ExportShare(root,game,slots,usb,probe,cancel.Token,()=>{},(n,t)=>cancel.Cancel());}catch(OperationCanceledException){cancelled=true;}
                 check(cancelled&&Directory.GetFiles(exports).Length==1&&!Directory.GetDirectories(exports).Any(),prefix+"cancel cleans staging and never publishes incomplete ZIP");
             }
+            using(var cancel=new CancellationTokenSource()){
+                bool cancelled=false;long last=0;try{ConsoleBackup.ExportShare(root,game,slots,usb,probe,cancel.Token,()=>{},(n,t)=>{last=n;if(n>825000)cancel.Cancel();});}catch(OperationCanceledException){cancelled=true;}
+                check(cancelled&&last<1000000&&Directory.GetFiles(exports).Length==1&&!Directory.GetDirectories(staging).Any(),prefix+"cancel during ZIP verification never reports completion or publishes archive");
+            }
+            bool mutated=false,rejectedSource=false;
+            try{ConsoleBackup.ExportShare(root,game,slots,usb,probe,CancellationToken.None,()=>{},(n,t)=>{
+                if(!mutated&&n>=650000){mutated=true;File.SetLastWriteTimeUtc(slots[0].imagePath,DateTime.UtcNow.AddMinutes(2));}
+            });}catch(IOException e){rejectedSource=e.Message=="backup_source_changed";}
+            check(mutated&&rejectedSource&&Directory.GetFiles(exports).Length==1,prefix+"changed live source after staging prevents ZIP publication");
+            bool corrupted=false,rejectedCopy=false;
+            try{ConsoleBackup.ExportShare(root,game,slots,usb,probe,CancellationToken.None,()=>{},(n,t)=>{
+                if(!corrupted&&n>=650000){corrupted=true;string path=Directory.GetFiles(staging,"save.img",SearchOption.AllDirectories).First();var bad=File.ReadAllBytes(path);bad[bad.Length-1]^=1;File.WriteAllBytes(path,bad);}
+            });}catch(IOException e){rejectedCopy=e.Message=="backup_verification_failed";}
+            check(corrupted&&rejectedCopy&&Directory.GetFiles(exports).Length==1,prefix+"corrupted staging image rejected by SHA256 while writing ZIP");
+            foreach(long freeConsole in new long[]{1,-1}){
+                console.freeBytes=freeConsole;bool onUsb=false;
+                string fallback=ConsoleBackup.ExportShare(root,game,slots,usb,probe,CancellationToken.None,()=>{},(n,t)=>onUsb|=Directory.GetFiles(exports,"save.img",SearchOption.AllDirectories).Any());
+                check(onUsb&&File.Exists(fallback)&&!Directory.GetDirectories(exports).Any(),prefix+"safe USB staging fallback when console space is "+freeConsole);File.Delete(fallback);
+            }
+            console.freeBytes=1024L*1024*1024;
             usb.freeBytes=1;bool full=false;try{ConsoleBackup.ExportShare(root,game,slots,usb,probe,CancellationToken.None,()=>{});}catch(IOException e){full=e.Message=="backup_no_space";}usb.freeBytes=1024L*1024*1024;
             check(full&&Directory.GetFiles(exports).Length==1,prefix+"insufficient space fails before publication");
             bool unplugged=false;try{ConsoleBackup.ExportShare(root,game,slots,usb,probe,CancellationToken.None,()=>{},(n,t)=>connected=null);}catch(IOException e){unplugged=e.Message=="backup_device_changed";}connected=usb;
-            check(unplugged&&Directory.GetFiles(exports,"*.zip").Length==1,prefix+"device removal cannot publish an incomplete archive");
+            check(unplugged&&Directory.GetFiles(exports,"*.zip").Length==1&&!Directory.GetDirectories(staging).Any(),prefix+"device removal cannot publish an incomplete archive");
             // Deliberately keep valid lengths but corrupt a payload. The worker must never receive it.
             using(var stream=File.Open(incoming,FileMode.Open,FileAccess.ReadWrite))using(var zip=new ZipArchive(stream,ZipArchiveMode.Update)){
                 var entry=zip.GetEntry("slots/0001/save.img");entry.Delete();using(var output=zip.CreateEntry("slots/0001/save.img").Open()){var bad=(byte[])image.Clone();bad[bad.Length-1]=1;output.Write(bad,0,bad.Length);}

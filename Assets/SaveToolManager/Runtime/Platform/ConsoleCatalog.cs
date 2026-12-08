@@ -55,7 +55,7 @@ namespace SaveToolManager.Platform
                 var game=new PreviewGame{id=installed.id,slug=installed.id,title=installed.title,platform=SaveToolInstalledReader.IsPs4Title(installed.id)?"PS4":"PS5",type="application",version=installed.version??"—",bytes=installed.bytes>0?installed.bytes:-1,
                     description="",storage=installed.location.Replace('\\','/').Contains("/mnt/ext")?"Armazenamento externo":"Armazenamento do console",
                     hours=installed.playedSeconds<0?-1:(int)(installed.playedSeconds/3600),playedSeconds=installed.playedSeconds,playtimeFromSessions=installed.playtimeFromSessions,lastPlayed=installed.lastPlayed??"—",saveCount=0,
-                    coverPath=installed.cover,backgroundPath=installed.hero,trophySupport=PreviewFeatureSupport.Unknown,saveSupport=PreviewFeatureSupport.Unknown};
+                    coverPath=installed.cover,backgroundPath=installed.hero,installationPath=installed.location,trophySupport=PreviewFeatureSupport.Unknown,saveSupport=PreviewFeatureSupport.Unknown};
                 try{
                     var directories=MetadataDirectories(root,installed.location,game.id);
                     var sets=game.platform=="PS4"?new string[0]:ReadBindings(directories);

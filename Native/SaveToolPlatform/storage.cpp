@@ -59,7 +59,18 @@ extern "C" __declspec(dllexport) int64_t SaveToolBackupFreeBytes(int slot,int64_
 extern "C" __declspec(dllexport) int SaveToolReplaceSave(const char* staged,const char* target)
 {
     if(!staged||!target||strncmp(target,"/user/home/",11)||strstr(target,"/../")||strstr(target,"/./"))return -10001;
-    if(!strstr(target,"/savedata_prospero/")){
+    // Trophy replacement is limited to one existing registered T2PD file.
+    const bool trophy=strstr(target,"/trophy2/")!=nullptr;
+    if(trophy){
+        const char* p=target+11;
+        for(int i=0;i<8;i++)if(!p[i]||!((p[i]>='0'&&p[i]<='9')||(p[i]>='a'&&p[i]<='f')))return -10001;
+        p+=8;const char* prefix="/trophy2/nobackup/data/NPWR";
+        if(strncmp(p,prefix,strlen(prefix)))return -10001;p+=strlen(prefix);
+        for(int i=0;i<5;i++)if(p[i]<'0'||p[i]>'9')return -10001;p+=5;
+        if(*p++!='_')return -10001;
+        for(int i=0;i<2;i++)if(p[i]<'0'||p[i]>'9')return -10001;p+=2;
+        if(strcmp(p,"/TRPTITLE.DAT"))return -10001;
+    }else if(!strstr(target,"/savedata_prospero/")){
         // PS4 commits use the same single-file primitive, coordinated by the
         // managed pair journal. Only the active profile's CUSA directory is valid.
         const char* p=target+11;

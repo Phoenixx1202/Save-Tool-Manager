@@ -70,11 +70,13 @@ namespace SaveToolManager
             }
             if(exitPending||backupBusy){
                 Interlocked.Exchange(ref observedBackupUser,ConsolePlatform.ActiveUser());
+                if(trackTrophyAccount){var account=ConsoleAccountActivation.Read(consoleUser,out var accountError);Volatile.Write(ref observedTrophyAccount,account?.accountId);}
                 if(Input.GetKeyDown(KeyCode.Escape)||Input.GetKeyDown(backKey)||observedBackupUser!=consoleUser)backupCancellation?.Cancel();
                 if(status!=null)status.text=batchProgressPrefix+SaveToolLanguage.Text(backupCancellation!=null&&backupCancellation.IsCancellationRequested?(restoreInProgress?"Cancelando restauração…":"Cancelando backup…"):backupPhase,(int)(100*Interlocked.Read(ref backupDone)/Math.Max(1,Interlocked.Read(ref backupTotal))));
                 return true;
             }
-            if(screen==PreviewScreen.Backup&&Time.unscaledTime>=nextBackupProbe){
+            if(screen==PreviewScreen.TrophyRestore&&!confirming&&Time.unscaledTime>=nextTrophyScan)LoadTrophyPackages();
+            if((screen==PreviewScreen.Backup||screen==PreviewScreen.TrophyBackup)&&Time.unscaledTime>=nextBackupProbe){
                 string before=string.Join("|",backupDevices.Select(d=>d.index+":"+d.identity));ProbeBackupDevices();
                 if(before!=string.Join("|",backupDevices.Select(d=>d.index+":"+d.identity)))Draw();
                 else RefreshDeviceSpace();

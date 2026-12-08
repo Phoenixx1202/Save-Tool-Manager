@@ -34,6 +34,7 @@ namespace SaveToolManager
             if(Input.GetKeyDown(KeyCode.Escape)||Input.GetKeyDown(backKey)){Back();return;}
             if(Input.GetKeyDown(KeyCode.Q)||Input.GetKeyDown(leftShoulder)){NavigateShoulder(-1);return;}
             if(Input.GetKeyDown(KeyCode.E)||Input.GetKeyDown(rightShoulder)){NavigateShoulder(1);return;}
+            if(screen==PreviewScreen.Trophies&&(Input.GetKeyDown(KeyCode.F)||Input.GetKeyDown(searchKey))){OpenTrophyBackup();return;}
             if(screen==PreviewScreen.Trophies&&(Input.GetKeyDown(KeyCode.S)||Input.GetKeyDown(sortKey))){ToggleHiddenTrophies();return;}
             if(!confirming&&(screen==PreviewScreen.Saves||screen==PreviewScreen.Restore)&&(Input.GetKeyDown(KeyCode.S)||Input.GetKeyDown(sortKey))){ToggleSaveSelection();return;}
             if(!confirming&&screen==PreviewScreen.Saves&&(Input.GetKeyDown(KeyCode.F)||Input.GetKeyDown(searchKey))){SelectAllSaveSlots();return;}
@@ -81,6 +82,8 @@ namespace SaveToolManager
             if(MenuVisible){ConfirmMenu();return;}
             var current=EventSystem.current==null?null:EventSystem.current.currentSelectedGameObject;
             var control=current==null?null:current.GetComponent<PreviewControl>();
+            if(!confirming&&screen==PreviewScreen.TrophyRestore&&control!=null&&control.group=="rows"){ReviewTrophyRestore();return;}
+            if(screen==PreviewScreen.TrophyBackup&&control!=null&&control.group=="rows"){BeginTrophyBackup();return;}
             if(!confirming&&control!=null&&control.group=="rows"&&(screen==PreviewScreen.Saves||screen==PreviewScreen.Backup||screen==PreviewScreen.Restore)){ConfirmSaveOperation();return;}
             if(control!=null&&control.IsInteractable())control.onClick.Invoke();
         }
@@ -91,8 +94,8 @@ namespace SaveToolManager
             if(screen==PreviewScreen.Trophies&&!Game.HasTrophies)return;
             if(screen==PreviewScreen.Library){SetSection(section+step);return;}
             if(screen==PreviewScreen.Saves){if(Game.HasSaves&&slots.Length>0){SelectSaveAction(OperationSlots().Any(s=>s.backupOnly)?1:(saveAction+step+3)%3);Focus(DefaultFocus());}return;}
-            if(screen==PreviewScreen.Trophies||screen==PreviewScreen.Restore)ChangeFilter((filter+step+3)%3);
-            else if(screen==PreviewScreen.Backup)ChangeFilter((filter+step+2)%2);
+            if(screen==PreviewScreen.Trophies||screen==PreviewScreen.Restore||screen==PreviewScreen.TrophyRestore)ChangeFilter((filter+step+3)%3);
+            else if(screen==PreviewScreen.Backup||screen==PreviewScreen.TrophyBackup)ChangeFilter((filter+step+2)%2);
         }
         // Direction: 1 left, 2 right, 3 up, 4 down. Spatial groups keep focus and scroll stable.
         public void Navigate(int direction)
@@ -102,7 +105,7 @@ namespace SaveToolManager
             var c=selectedObject==null?null:selectedObject.GetComponent<PreviewControl>();
             if(confirming){if(reviewScroll!=null&&(direction==3||direction==4)){float height=reviewScroll.content.rect.height-reviewScroll.viewport.rect.height;if(height>0)reviewScroll.verticalNormalizedPosition=Mathf.Clamp01(reviewScroll.verticalNormalizedPosition+(direction==3?1:-1)*72/height);}Focus("confirm-restore");return;}
             if(c==null){Focus(DefaultFocus());return;}
-            if(IsSavePanel){
+            if(IsSavePanel||screen==PreviewScreen.TrophyBackup||screen==PreviewScreen.TrophyRestore){
                 if(c.group!="rows"){Focus(DefaultFocus());return;}
                 if(direction==3||direction==4){var rows=controls.Where(b=>b.group=="rows"&&b.IsInteractable()).OrderBy(b=>b.index).ToArray();int n=System.Array.IndexOf(rows,c);int next=Mathf.Clamp(n+(direction==3?-1:1),0,rows.Length-1);if(next!=n)Focus(rows[next].key);}
                 return;
@@ -118,7 +121,7 @@ namespace SaveToolManager
             if(c.group=="rows"){
                 var rows=controls.Where(b=>b.group=="rows"&&b.IsInteractable()).OrderBy(b=>b.index).ToArray();int n=System.Array.IndexOf(rows,c);
                 if(direction==3||direction==4){int next=n+(direction==3?-1:1);if(next>=0&&next<rows.Length)Focus(rows[next].key);else if(next<0&&controls.Any(b=>b.group=="filters"))Focus("filter-"+filter);}
-                else if(direction==2){var action=controls.FirstOrDefault(b=>b.group=="side");if(action!=null)Focus(action.key);}return;
+                else if(direction==2){var action=controls.FirstOrDefault(b=>b.group=="side"&&b.IsInteractable());if(action!=null)Focus(action.key);}return;
             }
             if(c.group=="side"){
                 if(direction==1){if(c.index>0)Focus(controls.First(b=>b.group=="side"&&b.index==c.index-1).key);else Focus(DefaultFocus());}
@@ -126,7 +129,7 @@ namespace SaveToolManager
                 else if(direction==3)Focus(DefaultFocus());return;
             }
             if(c.group=="filters"){
-                if(direction==4){var first=controls.FirstOrDefault(b=>b.group=="rows");if(first!=null)Focus(first.key);}else if(direction==1||direction==2){var options=controls.Where(b=>b.group=="filters").ToList();int next=Mathf.Clamp(options.IndexOf(c)+(direction==1?-1:1),0,options.Count-1);Focus(options[next].key);}return;
+                if(direction==4){var first=controls.FirstOrDefault(b=>b.group=="rows");if(first!=null)Focus(first.key);else if(screen==PreviewScreen.Trophies){var action=controls.FirstOrDefault(b=>b.group=="side"&&b.IsInteractable());if(action!=null)Focus(action.key);}}else if(direction==1||direction==2){var options=controls.Where(b=>b.group=="filters").ToList();int next=Mathf.Clamp(options.IndexOf(c)+(direction==1?-1:1),0,options.Count-1);if(screen==PreviewScreen.Trophies&&direction==2&&options.IndexOf(c)==options.Count-1){var action=controls.FirstOrDefault(b=>b.group=="side"&&b.IsInteractable());if(action!=null){Focus(action.key);return;}}Focus(options[next].key);}return;
             }
             if(c.group=="tools"){
                 if(direction==3){Focus(c.group=="tools"?"section-"+section:DefaultFocus());return;}

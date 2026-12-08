@@ -1719,6 +1719,206 @@
       "pt": "Falha na conexão segura. Confira a data e a hora do console.",
       "en": "Secure connection failed. Check the console date and time.",
       "es": "Falló la conexión segura. Revisa la fecha y la hora de la consola."
+    },
+    {
+      "pt": "TROFÉUS / FAZER BACKUP",
+      "en": "TROPHIES / BACKUP",
+      "es": "TROFEOS / COPIA DE SEGURIDAD"
+    },
+    {
+      "pt": "BACKUP DE TROFÉUS",
+      "en": "TROPHY BACKUP",
+      "es": "COPIA DE TROFEOS"
+    },
+    {
+      "pt": "Backup de troféus",
+      "en": "Trophy backup",
+      "es": "Copia de trofeos"
+    },
+    {
+      "pt": "Fazer backup dos troféus",
+      "en": "Back up trophies",
+      "es": "Respaldar trofeos"
+    },
+    {
+      "pt": "Coleção completa de troféus deste jogo",
+      "en": "All trophy sets for this game",
+      "es": "Todos los conjuntos de trofeos de este juego"
+    },
+    {
+      "pt": "Total de troféus",
+      "en": "Total trophies",
+      "es": "Total de trofeos"
+    },
+    {
+      "pt": "Formato",
+      "en": "Format",
+      "es": "Formato"
+    },
+    {
+      "pt": "ZIP · Troféus PS5",
+      "en": "ZIP · PS5 trophies",
+      "es": "ZIP · Trofeos PS5"
+    },
+    {
+      "pt": "Preserva conquistas, datas e catálogo. Feche o jogo antes do backup.",
+      "en": "Preserves earned trophies, dates and catalog. Close the game before backing up.",
+      "es": "Conserva trofeos, fechas y catálogo. Cierra el juego antes de hacer la copia."
+    },
+    {
+      "pt": "Criando e verificando backup de troféus… {0}%",
+      "en": "Creating and verifying trophy backup… {0}%",
+      "es": "Creando y verificando copia de trofeos… {0}%"
+    },
+    {
+      "pt": "Backup de troféus concluído em {0}: {1}",
+      "en": "Trophy backup completed on {0}: {1}",
+      "es": "Copia de trofeos completada en {0}: {1}"
+    },
+    {
+      "pt": "Backup de troféus cancelado.",
+      "en": "Trophy backup cancelled.",
+      "es": "Copia de trofeos cancelada."
+    },
+    {
+      "pt": "Não foi possível validar todos os arquivos de troféus deste jogo. Nenhum backup foi publicado.",
+      "en": "Could not validate all trophy files for this game. No backup was published.",
+      "es": "No se pudieron validar todos los archivos de trofeos de este juego. No se publicó ninguna copia."
+    },
+    {
+      "pt": "Não foi possível criar o backup de troféus.",
+      "en": "Could not create the trophy backup.",
+      "es": "No se pudo crear la copia de trofeos."
+    },
+    {
+      "pt": "Prévia: o backup de troféus seria salvo em {0}.",
+      "en": "Preview: the trophy backup would be saved on {0}.",
+      "es": "Vista previa: la copia de trofeos se guardaría en {0}."
+    },
+    {
+      "pt": "Os troféus mudaram durante a cópia. Feche o jogo e tente novamente.",
+      "en": "Trophies changed during the copy. Close the game and try again.",
+      "es": "Los trofeos cambiaron durante la copia. Cierra el juego e inténtalo de nuevo."
+    },
+    {
+      "pt": "Nenhum troféu conquistado para fazer backup.",
+      "en": "No earned trophies to back up.",
+      "es": "No hay trofeos conseguidos para respaldar."
+    },
+    {
+      "pt": "Verifique o progresso dos troféus antes de fazer backup.",
+      "en": "Verify trophy progress before backing up.",
+      "es": "Verifica el progreso de los trofeos antes de hacer la copia."
+    },
+    {
+      "pt": "Restaurar troféus",
+      "en": "Restore trophies",
+      "es": "Restaurar trofeos"
+    },
+    {
+      "pt": "TROFÉUS / RESTAURAR",
+      "en": "TROPHIES / RESTORE",
+      "es": "TROFEOS / RESTAURAR"
+    },
+    {
+      "pt": "TROFÉUS / CONFIRMAR RESTAURAÇÃO",
+      "en": "TROPHIES / CONFIRM RESTORE",
+      "es": "TROFEOS / CONFIRMAR RESTAURACIÓN"
+    },
+    {
+      "pt": "Lendo backups de troféus…",
+      "en": "Reading trophy backups…",
+      "es": "Leyendo copias de trofeos…"
+    },
+    {
+      "pt": "Nenhum backup de troféus encontrado neste destino.",
+      "en": "No trophy backups found at this destination.",
+      "es": "No se encontraron copias de trofeos en este destino."
+    },
+    {
+      "pt": "{0} troféus conquistados",
+      "en": "{0} earned trophies",
+      "es": "{0} trofeos conseguidos"
+    },
+    {
+      "pt": "Conta de origem",
+      "en": "Source account",
+      "es": "Cuenta de origen"
+    },
+    {
+      "pt": "Os troféus serão adaptados à conta atual. A confirmação será exibida antes de substituir o progresso.",
+      "en": "Trophies will be adapted to the current account. Review and confirm before replacing progress.",
+      "es": "Los trofeos se adaptarán a la cuenta actual. Revisa y confirma antes de reemplazar el progreso."
+    },
+    {
+      "pt": "Abra o jogo uma vez nesta conta para registrar os troféus. Feche o jogo e tente novamente.",
+      "en": "Open the game once on this account to register its trophies. Close the game and try again.",
+      "es": "Abre el juego una vez en esta cuenta para registrar sus trofeos. Cierra el juego e inténtalo de nuevo."
+    },
+    {
+      "pt": "Este backup não é compatível com o catálogo de troféus registrado nesta conta.",
+      "en": "This backup is incompatible with the trophy catalog registered on this account.",
+      "es": "Esta copia no es compatible con el catálogo de trofeos registrado en esta cuenta."
+    },
+    {
+      "pt": "O progresso de destino mudou. Revise a restauração novamente.",
+      "en": "Destination progress changed. Review the restore again.",
+      "es": "El progreso de destino cambió. Revisa la restauración de nuevo."
+    },
+    {
+      "pt": "Não foi possível confirmar a conta de destino. Abra novamente os troféus.",
+      "en": "Could not verify the destination account. Reopen trophies.",
+      "es": "No se pudo verificar la cuenta de destino. Vuelve a abrir los trofeos."
+    },
+    {
+      "pt": "A recuperação dos troféus precisa ser concluída. Não abra o jogo. Consulte trophies.log.",
+      "en": "Trophy recovery must be completed. Do not open the game. Check trophies.log.",
+      "es": "Es necesario completar la recuperación de trofeos. No abras el juego. Consulta trophies.log."
+    },
+    {
+      "pt": "O dispositivo foi removido ou alterado. Operação interrompida.",
+      "en": "The device was removed or changed. Operation stopped.",
+      "es": "El dispositivo se retiró o cambió. Operación interrumpida."
+    },
+    {
+      "pt": "Não foi possível restaurar os troféus. Consulte trophies.log.",
+      "en": "Could not restore trophies. Check trophies.log.",
+      "es": "No se pudieron restaurar los trofeos. Consulta trophies.log."
+    },
+    {
+      "pt": "Verificando backup e conta de destino… {0}%",
+      "en": "Verifying backup and destination account… {0}%",
+      "es": "Verificando copia y cuenta de destino… {0}%"
+    },
+    {
+      "pt": "PROGRESSO QUE SERÁ SUBSTITUÍDO",
+      "en": "PROGRESS TO BE REPLACED",
+      "es": "PROGRESO QUE SE REEMPLAZARÁ"
+    },
+    {
+      "pt": "Após restaurar",
+      "en": "After restore",
+      "es": "Después de restaurar"
+    },
+    {
+      "pt": "Feche o jogo. O progresso atual será substituído, sem mesclar conquistas. Uma cópia de segurança será preservada.",
+      "en": "Close the game. Current progress will be replaced without merging trophies. A safety copy will be kept.",
+      "es": "Cierra el juego. Se reemplazará el progreso actual sin combinar trofeos. Se conservará una copia de seguridad."
+    },
+    {
+      "pt": "Restaurando e verificando troféus… {0}%",
+      "en": "Restoring and verifying trophies… {0}%",
+      "es": "Restaurando y verificando trofeos… {0}%"
+    },
+    {
+      "pt": "Troféus restaurados e verificados. Reinicie o PS5 antes de validar no jogo.",
+      "en": "Trophies restored and verified. Restart the PS5 before checking in the game.",
+      "es": "Trofeos restaurados y verificados. Reinicia la PS5 antes de comprobarlos en el juego."
+    },
+    {
+      "pt": "Restauração de troféus cancelada.",
+      "en": "Trophy restore cancelled.",
+      "es": "Restauración de trofeos cancelada."
     }
   ]
 }

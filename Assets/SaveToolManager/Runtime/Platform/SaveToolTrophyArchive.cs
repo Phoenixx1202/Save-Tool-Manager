@@ -105,7 +105,8 @@ namespace SaveToolManager.Platform
                 data = new byte[(raw.Length - 64) / 1056 * 1024];
                 using (var hash = SHA256.Create()) for (int page = 0; page < data.Length / 1024; page++) {
                     int offset = 64 + page * 1056; byte[] digest = hash.ComputeHash(raw, offset, 1024);
-                    for (int n = 0; n < 32; n++) if (digest[n] != raw[offset + 1024 + n]) throw Invalid();
+                    bool emptyPage = true; for (int n = 0; n < 1056; n++) if (raw[offset+n] != 0) { emptyPage = false; break; }
+                    if (!emptyPage) for (int n = 0; n < 32; n++) if (digest[n] != raw[offset + 1024 + n]) throw Invalid();
                     Buffer.BlockCopy(raw, offset, data, page * 1024, 1024);
                 }
             }

@@ -80,6 +80,24 @@ namespace SaveToolManager.Editor
                 Require(ui.GetComponentInChildren<ScrollRect>().content.anchoredPosition==trophyOffset,"Reveal must preserve scroll position");
                 Require(!EventSystem.current.currentSelectedGameObject.GetComponentsInChildren<Text>().Any(t=>t.text=="Troféu oculto"),"Square must reveal the hidden trophy");Capture(ui,"03-trophies-revealed");
                 ui.ToggleHiddenTrophies();Require(EventSystem.current.currentSelectedGameObject.GetComponentsInChildren<Text>().Any(t=>t.text=="Troféu oculto"),"Square must hide trophy details again: "+EventSystem.current.currentSelectedGameObject.name+" / "+string.Join(";",EventSystem.current.currentSelectedGameObject.GetComponentsInChildren<Text>().Select(t=>t.text)));
+                CheckTrophyBackupAvailability(ui);
+                ui.Navigate(4);ui.Navigate(2);
+                var backupAction=ui.GetComponentsInChildren<PreviewControl>().Single(c=>c.key=="trophy-backup");
+                Require(EventSystem.current.currentSelectedGameObject==backupAction.gameObject&&backupAction.focusOutline.gameObject.activeSelf,"Trophy backup has a visible external focus outline");
+                Capture(ui,"03-trophy-backup-focused");ui.Navigate(1);
+                Require(!backupAction.focusOutline.gameObject.activeSelf,"Trophy backup outline clears when focus leaves");
+                string unchangedSlots=ui.SlotSnapshot();ui.ActivatePreviewControl("trophy-backup");
+                Require(ui.CurrentScreen==PreviewScreen.TrophyBackup,"Trophy backup has an independent screen");
+                Require(!ui.GetComponentsInChildren<Text>().Any(t=>t.text.Contains("Slot de origem")),"Trophy panel must not show save slots");
+                Capture(ui,"03-trophy-backup-console");ui.NavigateShoulder(1);
+                Require(EventSystem.current.currentSelectedGameObject.name=="device-1","Trophy USB tab selects its destination");
+                ui.Navigate(2);Require(EventSystem.current.currentSelectedGameObject.name=="device-1","Trophy D-pad does not move to footer hints");
+                ui.Navigate(4);Require(EventSystem.current.currentSelectedGameObject.name=="device-2","Trophy USB devices use vertical navigation");
+                Capture(ui,"03-trophy-backup-usb");ui.ConfirmSelection();
+                Require(unchangedSlots==ui.SlotSnapshot(),"Trophy export preview must not modify saves");
+                ui.Back();Require(ui.CurrentScreen==PreviewScreen.Trophies,"Back from trophy backup returns to trophies");
+                Require(EventSystem.current.currentSelectedGameObject.name=="trophy-backup","Trophy backup return preserves action focus");
+                CheckTrophyRestoreNavigation(ui);
                 ui.Back();ui.ActivatePreviewControl("section-2");ui.ActivatePreviewControl("game-2");Require(ui.SlotCount==10,"Returnal must have ten slots");
                 if(runtime){for(int i=0;i<9;i++)ui.Navigate(4);}else ui.ActivatePreviewControl("slot-9");Require(ui.SelectedSlotNumber==10,"Slot selection");Capture(ui,"04-saves-slot-10");
                 snapshot=ui.SlotSnapshot();ui.NavigateShoulder(1);Require(EventSystem.current.currentSelectedGameObject.name=="slot-9"&&ui.SelectedSaveAction==1,"R1 chooses Restore while retaining row focus");
@@ -105,15 +123,57 @@ namespace SaveToolManager.Editor
                 foreach(string locale in new[]{"en-US","es-ES"}){
                     SaveToolLanguage.Override=locale;SaveToolLanguage.Initialize();if(ui.CurrentScreen!=PreviewScreen.Library)ui.Back();ui.ActivatePreviewControl("section-0");ui.Build();Capture(ui,"08-library-"+locale);
                     ui.ChangePage(-99);ui.ActivatePreviewControl("game-0");Capture(ui,"09-installed-"+locale);ui.Back();
-                    ui.ActivatePreviewControl("section-1");ui.ActivatePreviewControl("game-0");Capture(ui,"10-trophies-"+locale);ui.Back();
+                    ui.ActivatePreviewControl("section-1");ui.ActivatePreviewControl("game-0");Capture(ui,"10-trophies-"+locale);ui.ActivatePreviewControl("trophy-backup");
+                    Require(ui.GetComponentsInChildren<Text>().Any(t=>t.text==(locale=="en-US"?"TROPHIES / BACKUP":"TROFEOS / COPIA DE SEGURIDAD")),"Localized trophy backup heading");Capture(ui,"10-trophy-backup-"+locale);ui.Back();ui.Back();
                 }
                 SaveToolLanguage.Override="pt-BR";SaveToolLanguage.Initialize();ui.Build();
                 CheckConsoleSaves(ui);
                 CheckSaveSelection(ui);
-                if(!runtime)SaveToolSceneBuilder.Create();else {if(ui.CurrentScreen!=PreviewScreen.Library)ui.Back();File.WriteAllText("Artifacts/UnityPreview/runtime-validation.txt","PASS: Play Mode navigation, filters, ten slots, USB examples, confirmation focus/cancel, independent feature support, Menu account activation states/confirmation/cancel/failure/success/deduplication, Spectrum exit confirmation/cancel/retry/deduplication and inert Editor terminal actions; PS4 save visibility, backup navigation, platform badges and PS4 restore and cross-account import confirmation/cancel/retry; persistent slot focus, independent shoulders, multi-selection, batch review and ready-import focus/badges.\n"+DateTime.UtcNow.ToString("O"));EditorApplication.isPlaying=false;}
+                if(!runtime)SaveToolSceneBuilder.Create();else {if(ui.CurrentScreen!=PreviewScreen.Library)ui.Back();File.WriteAllText("Artifacts/UnityPreview/runtime-validation.txt","PASS: Trophy restore cross-account listing, zero-earned destination, confirmation/cancel/focus and inert Editor action; Trophy backup Console/USB routes, device navigation, return focus, inert Editor operation and three languages; Play Mode navigation, filters, ten slots, USB examples, confirmation focus/cancel, independent feature support, Menu account activation states/confirmation/cancel/failure/success/deduplication, Spectrum exit confirmation/cancel/retry/deduplication and inert Editor terminal actions; PS4 save visibility, backup navigation, platform badges and PS4 restore and cross-account import confirmation/cancel/retry; persistent slot focus, independent shoulders, multi-selection, batch review and ready-import focus/badges.\n"+DateTime.UtcNow.ToString("O"));EditorApplication.isPlaying=false;}
                 Debug.Log("[SaveToolManager] VERIFIED: native routes, trophy filters, 10 slots, USB destinations, restore confirmation, focus, Back, empty saves and inert terminal actions.");
                 if(Application.isBatchMode)EditorApplication.Exit(0);
             } catch(Exception e){if(runtime)EditorApplication.isPlaying=false;Debug.LogException(e);if(Application.isBatchMode)EditorApplication.Exit(1);else throw;}
+        }
+        static void CheckTrophyRestoreNavigation(SaveToolCanvas ui)
+        {
+            var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;var type=typeof(SaveToolCanvas);
+            var game=(PreviewGame)type.GetProperty("Game",flags).GetValue(ui);int earned=game.earned;bool known=game.progressKnown;
+            string snapshot=ui.SlotSnapshot();
+            try{
+                game.earned=0;game.progressKnown=true;type.GetMethod("Draw",flags).Invoke(ui,new object[]{null});
+                var action=ui.GetComponentsInChildren<PreviewControl>().Single(c=>c.key=="trophy-restore");Require(action.IsInteractable(),"Trophy restoration works with zero earned trophies");
+                ui.ActivatePreviewControl("trophy-restore");Require(ui.CurrentScreen==PreviewScreen.TrophyRestore,"Trophy restoration has a separate route");
+                ui.NavigateShoulder(1);Require(!ui.GetComponentsInChildren<PreviewControl>().Any(c=>c.group=="rows"),"Console filter hides USB trophy backup");
+                ui.NavigateShoulder(1);Require(EventSystem.current.currentSelectedGameObject.name=="trophy-package-0","USB filter focuses trophy backup");
+                ui.Navigate(2);Require(EventSystem.current.currentSelectedGameObject.name=="trophy-package-0","Trophy restore ignores footer navigation");Capture(ui,"43-trophy-restore-usb");
+                ui.ConfirmSelection();Require(ui.ConfirmationVisible&&ui.CurrentScreen==PreviewScreen.TrophyRestore,"Trophy restore requires confirmation");
+                Require(EventSystem.current.currentSelectedGameObject.name=="confirm-restore","Trophy confirmation focuses primary action");
+                Require(ui.GetComponentsInChildren<Text>().Any(t=>t.text=="PROGRESSO QUE SERÁ SUBSTITUÍDO"),"Trophy confirmation identifies overwritten progress");Capture(ui,"44-trophy-restore-confirmation");
+                ui.NavigateShoulder(-1);ui.Navigate(4);Require(ui.ConfirmationVisible&&EventSystem.current.currentSelectedGameObject.name=="confirm-restore","Trophy confirmation blocks background navigation");
+                ui.ConfirmSelection();Require(ui.SlotSnapshot()==snapshot&&game.earned==0,"Editor trophy confirmation is inert and never changes saves");
+                ui.Back();Require(!ui.ConfirmationVisible&&EventSystem.current.currentSelectedGameObject.name=="trophy-package-0","Cancelling trophy confirmation restores selected backup");
+                ui.Back();Require(ui.CurrentScreen==PreviewScreen.Trophies&&EventSystem.current.currentSelectedGameObject.name=="trophy-restore","Returning from trophy restore preserves action focus");
+            }finally{game.earned=earned;game.progressKnown=known;if(ui.ConfirmationVisible)ui.Back();if(ui.CurrentScreen==PreviewScreen.TrophyRestore)ui.Back();type.GetMethod("Draw",flags).Invoke(ui,new object[]{null});}
+        }
+        static void CheckTrophyBackupAvailability(SaveToolCanvas ui)
+        {
+            var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+            var type=typeof(SaveToolCanvas);var game=(PreviewGame)type.GetProperty("Game",flags).GetValue(ui);
+            int earned=game.earned,total=game.total;bool known=game.progressKnown;
+            Action draw=()=>type.GetMethod("Draw",flags).Invoke(ui,new object[]{null});
+            try{
+                foreach(int state in new[]{0,1,2}){
+                    game.earned=state==0?0:earned;game.total=state==2?0:total;game.progressKnown=state!=1;draw();
+                    var button=ui.GetComponentsInChildren<PreviewControl>().Single(c=>c.key=="trophy-backup");
+                    Require(!button.IsInteractable(),"Trophy backup disabled for zero earned, unknown progress or empty catalog");
+                    Require(!ui.GetComponentsInChildren<PreviewControl>().Any(c=>c.key=="trophy-backup-command"),"Unavailable trophy backup has no triangle shortcut");
+                    type.GetMethod("OpenTrophyBackup",flags).Invoke(ui,null);
+                    Require(ui.CurrentScreen==PreviewScreen.Trophies,"Unavailable trophy backup cannot open through shortcut");
+                    ui.Navigate(4);var selected=EventSystem.current.currentSelectedGameObject;ui.Navigate(2);
+                    Require(EventSystem.current.currentSelectedGameObject!=button.gameObject,"D-pad skips disabled trophy backup");
+                    if(state==0)Capture(ui,"03-trophy-backup-disabled");
+                }
+            }finally{game.earned=earned;game.total=total;game.progressKnown=known;draw();}
         }
         static void CheckSaveSelection(SaveToolCanvas ui){
             var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;

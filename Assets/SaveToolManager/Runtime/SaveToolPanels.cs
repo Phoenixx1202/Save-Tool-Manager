@@ -116,6 +116,8 @@ namespace SaveToolManager
         }
         void DrawShell()
         {
+            if(screen==PreviewScreen.TrophyBackup){DrawTrophyBackupShell();return;}
+            if(screen==PreviewScreen.TrophyRestore){DrawTrophyRestoreShell();return;}
             string crumb=screen==PreviewScreen.Installed?"INSTALADOS / INFORMAÇÕES":screen==PreviewScreen.Trophies?"TROFÉUS / CONQUISTAS":screen==PreviewScreen.Saves?"SAVES / SALVAMENTOS":screen==PreviewScreen.Backup?(saveAction==2?"SAVES / EXPORTAR ZIP":"SAVES / FAZER BACKUP"):"SAVES / RESTAURAR";
             Label(root,"Breadcrumb",crumb,84,28,1752,27,13,Muted);
             Picture(root,"Full cover",84,106,160,160,covers[selected]);
@@ -197,9 +199,10 @@ namespace SaveToolManager
         void ChangeFilter(int value)
         {
             filter=value;
-            if(screen==PreviewScreen.Backup){deviceIndex=filter==0?0:1;if(consoleData)ProbeBackupDevices();}
+            if(screen==PreviewScreen.Backup||screen==PreviewScreen.TrophyBackup){deviceIndex=filter==0?0:1;if(consoleData)ProbeBackupDevices();}
+            if(screen==PreviewScreen.TrophyRestore)SelectVisibleTrophyPackage();
             if(screen==PreviewScreen.Restore){var index=Enumerable.Range(0,backups.Length).FirstOrDefault(i=>filter==0||(filter==1?backups[i].source=="Console":backups[i].source!="Console"));backupIndex=index;}
-            Draw(screen==PreviewScreen.Backup||screen==PreviewScreen.Restore?null:"filter-"+filter);
+            Draw(screen==PreviewScreen.Backup||screen==PreviewScreen.TrophyBackup||screen==PreviewScreen.TrophyRestore||screen==PreviewScreen.Restore?null:"filter-"+filter);
         }
         public void ToggleHiddenTrophies()
         {
@@ -217,6 +220,16 @@ namespace SaveToolManager
             Filters(new[]{"Todos","Conquistados","Pendentes"});
             TrophySummary(1164,424,672,365);
             Label(root,"Trophies remaining",Game.progressKnown?(Game.total-Game.earned)+" troféus pendentes":consoleData?"Não foi possível verificar o progresso deste perfil.":"Conecte uma fonte de dados em uma etapa futura.",1190,815,620,70,19,Muted);
+            var backup=Button(root,"trophy-backup","Fazer backup dos troféus",1164,895,350,43,OpenTrophyBackup,CanBackupTrophies,"side");
+            backup.interactable=CanBackupTrophies;
+            if(CanBackupTrophies){
+                var outline=Surface((RectTransform)backup.transform,"Focus outline",-6,-6,362,55,Color.clear,27.5f,2);
+                outline.borderColor=Accent;outline.raycastTarget=false;outline.gameObject.SetActive(false);backup.focusOutline=outline;
+            }else{
+                backup.GetComponentInChildren<UnityEngine.UI.Text>().color=Muted;
+                Label(root,"Trophy backup unavailable",Game.progressKnown?"Nenhum troféu conquistado para fazer backup.":"Verifique o progresso dos troféus antes de fazer backup.",1164,942,672,34,14,Muted);
+            }
+            if(CanRestoreTrophies){var restore=Button(root,"trophy-restore","Restaurar troféus",1532,895,304,43,OpenTrophyRestore,true,"side",1);TrophyActionOutline(restore,304);}
             CreateList(512,442);
             if(!Game.progressKnown&&(Game.trophies==null||filter!=0)){Label(listContent,"Unknown","O progresso deste jogo ainda não está disponível.",10,35,920,100,21,Muted);return;}
             string[] names={"O início da jornada","Primeiros passos","Além do horizonte","Sem olhar para trás","Explorador","Segredos revelados","Força e coragem","Uma nova história","Desafio superado","Colecionador","A última fronteira","Todos os caminhos"};
@@ -309,6 +322,7 @@ namespace SaveToolManager
         string DeviceFree(int n){if(consoleData)return FormatSize(backupDevices.FirstOrDefault(d=>d.index==n)?.freeBytes??-1);return n==0?"120 GB":n==1?"32 GB":"64 GB";}
         void DrawDeviceInfo()
         {
+            if(screen==PreviewScreen.TrophyBackup){DrawTrophyDeviceInfo();return;}
             if(side==null)return;Clear(side);
             if(consoleData&&SelectedBackupDevice==null)return;
             Label(side,"Eyebrow",saveAction==2?"EXPORTAR PARA COMPARTILHAR":"DESTINO DO BACKUP",0,0,672,25,13,Accent);Label(side,"Device",DeviceName(deviceIndex),0,36,672,81,31,White,TextAnchor.UpperLeft);

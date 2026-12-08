@@ -21,7 +21,7 @@ namespace SaveToolManager.Editor
         static byte[] Utf(string s){return Encoding.UTF8.GetBytes(s);}
         static void U32(byte[] b,int p,uint n){for(int i=3;i>=0;i--){b[p+i]=(byte)n;n>>=8;}}
         static void U64(byte[] b,int p,ulong n){for(int i=7;i>=0;i--){b[p+i]=(byte)n;n>>=8;}}
-        static byte[] Archive()
+        internal static byte[] Archive()
         {
             var conf=new JObject{["trophyNpCommId"]=Set,["defaultLanguage"]="en-US",["trophies"]=new JArray(
                 new JObject{["id"]=2,["grade"]="B"},new JObject{["id"]=9,["grade"]="S",["hidden"]=true},new JObject{["id"]=15,["grade"]="P"})};
@@ -31,7 +31,7 @@ namespace SaveToolManager.Editor
             int offset=96+64*4;var bytes=new byte[offset+payloads.Sum(p=>p.Length)];U32(bytes,0,0xb228c60a);U64(bytes,8,(ulong)bytes.Length);U32(bytes,16,4);U32(bytes,20,64);
             for(int i=0;i<4;i++){int row=96+i*64;Buffer.BlockCopy(Utf(names[i]),0,bytes,row,names[i].Length);U64(bytes,row+32,(ulong)offset);U64(bytes,row+40,(ulong)payloads[i].Length);Buffer.BlockCopy(payloads[i],0,bytes,offset,payloads[i].Length);offset+=payloads[i].Length;}return bytes;
         }
-        static byte[] Progress()
+        internal static byte[] Progress()
         {
             var data=new byte[1024];U32(data,0,0x54325444);U32(data,8,3);
             uint[] kinds={2,0x300,0x800},sizes={48,16,32},counts={1,1,3};int at=144;
@@ -129,6 +129,8 @@ namespace SaveToolManager.Editor
             SaveToolPs4RestoreVerification.Run(Check);
             SaveToolBatchVerification.Run(Check);
             SaveToolShareVerification.Run(Check);
+            SaveToolTrophyBackupVerification.Run(Check);
+            SaveToolTrophyRestoreVerification.Run(Check);
             Directory.CreateDirectory("Artifacts/ConsoleIntegration");File.WriteAllText("Artifacts/ConsoleIntegration/reader-validation.txt","PASS "+checks+" checks\n"+DateTime.UtcNow.ToString("O")+"\nSynthetic UCP/T2PD and installed fixtures. No console contacted.\n");
             Debug.Log("[STM] INTEGRATION PASS "+checks);
         }

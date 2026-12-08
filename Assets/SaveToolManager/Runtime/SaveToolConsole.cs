@@ -72,7 +72,7 @@ namespace SaveToolManager
                 RefreshAccount();
                 if(string.IsNullOrEmpty(consoleUserName))consoleUserName=ConsolePlatform.UserName(consoleUser);
                 await LoadProfileAvatar(cancel);
-                var snapshot=await consoleWork.Run(()=>{ConsoleBackup.RecoverPs4Restores("/",consoleUser,ConsoleBackup.ReplaceSave,cancel);return ConsoleCatalog.Read("/",consoleUser,consoleLanguage,cancel);},cancel);
+                var snapshot=await consoleWork.Run(()=>{ConsoleBackup.RecoverPs4Restores("/",consoleUser,ConsoleBackup.ReplaceSave,cancel);ConsoleTrophyRestore.Recover("/",consoleUser,ConsoleBackup.ReplaceSave,()=>cancel.ThrowIfCancellationRequested());return ConsoleCatalog.Read("/",consoleUser,consoleLanguage,cancel);},cancel);
                 var backupVolumes=ConsoleBackup.Devices();
                 snapshot.games=await consoleWork.Run(()=>ConsoleBackup.AttachInventory("/",consoleUser,snapshot.games,backupVolumes,cancel),cancel);
                 cancel.ThrowIfCancellationRequested();if(this==null||exitPending||generation!=loadGeneration)return;

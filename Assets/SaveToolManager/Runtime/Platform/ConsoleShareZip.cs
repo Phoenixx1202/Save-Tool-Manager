@@ -66,7 +66,7 @@ namespace SaveToolManager.Platform
             if(entries.Count!=used.Count||zip.Entries.Any(e=>!used.Contains(e.FullName)))throw new IOException("share_invalid");
             using(var sha=SHA256.Create())return new SharePackage{manifest=m,slots=slots,hash=Hex(sha.ComputeHash(raw))};
         }
-        static string CopyShareStream(Stream input,Stream output,long expected,Action guard,Action<long> progress)
+        internal static string CopyShareStream(Stream input,Stream output,long expected,Action guard,Action<long> progress)
         {
             using(var sha=SHA256.Create()){
                 byte[] buffer=new byte[1024*1024];long done=0;int n;
@@ -115,30 +115,50 @@ namespace SaveToolManager.Platform
             }
         }
         // A single atomic ZIP, containing verified snapshots; no local save is modified.
-        public static string ExportShare(string root,string game,PreviewSlot[] slots,BackupDevice device,Func<int,BackupDevice> probe,CancellationToken cancel,Action guardUser,Action<long,long> progress=null)
+        public static string ExportShare(string root,string game,PreviewSlot[] slots,BackupDevice device,Func<int,BackupDevice> probe,CancellationToken cancel,Action guardUser,Action<long,long> progress=null,Func<int,BackupDevice> spaceProbe=null)
         {
             if(Interlocked.CompareExchange(ref writing,1,0)!=0)throw new IOException("backup_busy");
-            string work=null,partial=null;
+            string work=null,partial=null;BackupDevice stagingDevice=null;
+            // One fixed scale across all slots and phases; 100% means a verified, published ZIP.
+            const long scale=1000000;long reported=0;
+            Action<long> report=n=>{reported=Math.Max(reported,Math.Min(scale,n));progress?.Invoke(reported,scale);};
             Action guard=()=>{cancel.ThrowIfCancellationRequested();guardUser();var live=device==null?null:probe(device.index);if(live==null||device.index<0||device.index>8||device.identity==0||live.identity!=device.identity||device.path!=DevicePath(device.index)||live.path!=DevicePath(device.index))throw new IOException("backup_device_changed");};
             try{
                 if(slots==null||slots.Length<1||slots.Length>ShareSlots||slots.Any(s=>s==null||s.backupOnly)||slots.Select(s=>s.owner).Distinct().Count()!=1||slots.Select(ConsoleSaveBatch.SlotKey).Distinct().Count()!=slots.Length)throw new IOException("backup_invalid_selection");
                 guard();string basePath=Resolve(root,device.path);NoLinks(root,basePath);
                 string parent=Path.Combine(basePath,device.index==0?"exports":"SaveToolManager/exports");NoLinks(root,parent);Directory.CreateDirectory(parent);
-                string id=Guid.NewGuid().ToString("N");work=Path.Combine(parent,".share-"+id);NoLinks(root,work);Directory.CreateDirectory(work);
+                string id=Guid.NewGuid().ToString("N");report(0);guard();
                 long estimate=slots.Sum(s=>{NoLinks(root,s.imagePath);return new FileInfo(s.imagePath).Length;});
                 if(estimate>ShareLimit-64*1024*1024)throw new IOException("share_invalid");
-                var live=probe(device.index);long free=live.freeBytes>=0?live.freeBytes:device.freeBytes;if(free>=0&&free<estimate*2+64*1024*1024)throw new IOException("backup_no_space");
-                var copies=new List<BackupResult>();var snapshots=new Dictionary<string,string>();
+                // Prefer console staging: USB receives the final archive once, followed by its full readback.
+                // Keep the destination fallback when internal space is unknown or insufficient.
+                long budget=checked(estimate+(long)slots.Length*32*1024*1024+64*1024*1024);
+                var internalVolume=(spaceProbe??probe)(0);
+                bool internalStaging=device.index!=0&&internalVolume!=null&&internalVolume.identity!=0&&
+                    internalVolume.path==DevicePath(0)&&internalVolume.freeBytes>=budget+slots.Max(s=>new FileInfo(s.imagePath).Length);
+                stagingDevice=internalStaging?internalVolume:device;
+                var live=(spaceProbe??probe)(device.index);guard();
+                if(live==null||live.identity!=device.identity)throw new IOException("backup_device_changed");
+                long free=live.freeBytes>=0?live.freeBytes:device.freeBytes;
+                if(free>=0&&free<(internalStaging?budget:budget*2))throw new IOException("backup_no_space");
+                string stagingParent=internalStaging?Resolve(root,"/data/SaveToolManager/export-work"):parent;
+                work=Path.Combine(stagingParent,".share-"+id);NoLinks(root,work);Directory.CreateDirectory(work);
+                Action stageGuard=()=>{guard();var current=probe(stagingDevice.index);
+                    if(current==null||current.identity!=stagingDevice.identity||current.path!=stagingDevice.path)throw new IOException("backup_device_changed");};
+                var copies=new List<BackupResult>();var snapshots=new Dictionary<string,string>();long prepared=0;
                 foreach(var slot in slots){
-                    guard();var copy=CreateCore(root,game,slot,device,i=>{guardUser();return probe(i);},cancel,progress,work);copies.Add(copy);
+                    long weight=new FileInfo(slot.imagePath).Length;stageGuard();
+                    var copy=CreateCore(root,game,slot,stagingDevice,i=>{stageGuard();return probe(i);},cancel,
+                        (n,t)=>report(650000*(prepared+(long)(weight*((double)Math.Min(n,Math.Max(0,t-1))/Math.Max(1,t))))/Math.Max(1,estimate)),work);copies.Add(copy);
+                    prepared+=weight;report(650000*prepared/Math.Max(1,estimate));
                     snapshots[slot.imagePath]=Stamp(slot.imagePath);
                     if(SaveToolInstalledReader.IsPs4Title(game)){string key=Path.Combine(Path.GetDirectoryName(slot.imagePath),slot.directoryName+".bin");snapshots[key]=Stamp(key);}
                 }
-                Action stable=()=>{guard();foreach(var snapshot in snapshots){NoLinks(root,snapshot.Key);if(Stamp(snapshot.Key)!=snapshot.Value)throw new IOException("backup_source_changed");}};
+                Action stable=()=>{stageGuard();foreach(var snapshot in snapshots){NoLinks(root,snapshot.Key);if(Stamp(snapshot.Key)!=snapshot.Value)throw new IOException("backup_source_changed");}};
                 string fileName=game+"-"+DateTime.UtcNow.ToString("yyyyMMdd-HHmmss",CultureInfo.InvariantCulture)+"-"+id.Substring(0,8)+".zip";
                 string final=Path.Combine(parent,fileName);partial=final+".partial";
                 var manifests=new JArray();long done=0,total=copies.Sum(c=>c.bytes);
-                using(var output=new FileStream(partial,FileMode.CreateNew,FileAccess.ReadWrite,FileShare.None)){
+                using(var output=new FileStream(partial,FileMode.CreateNew,FileAccess.ReadWrite,FileShare.None,1024*1024)){
                     using(var zip=new ZipArchive(output,ZipArchiveMode.Create,true)){
                         for(int i=0;i<copies.Count;i++){
                             var m=JObject.Parse(copies[i].manifest);string slotId=(i+1).ToString("D4");
@@ -146,7 +166,7 @@ namespace SaveToolManager.Platform
                             foreach(var f in (JArray)item["files"]){
                                 stable();string name=(string)f["file"];long size=(long)f["bytes"];
                                 using(var input=File.OpenRead(Path.Combine(copies[i].directory,name)))using(var entry=zip.CreateEntry("slots/"+slotId+"/"+name,CompressionLevel.Fastest).Open())
-                                    if(CopyShareStream(input,entry,size,stable,n=>progress?.Invoke(done+n,total*2))!=(string)f["sha256"])throw new IOException("backup_verification_failed");
+                                    if(CopyShareStream(input,entry,size,stageGuard,n=>report(650000+175000*(done+n)/Math.Max(1,total)))!=(string)f["sha256"])throw new IOException("backup_verification_failed");
                                 done+=size;
                             }
                         }
@@ -158,16 +178,20 @@ namespace SaveToolManager.Platform
                     var inspected=InspectShare(zip,stable);
                     foreach(var slot in inspected.slots)foreach(var f in (JArray)slot["files"]){
                         using(var entry=zip.GetEntry("slots/"+(string)slot["id"]+"/"+(string)f["file"]).Open())
-                            if(CopyShareStream(entry,null,(long)f["bytes"],stable,n=>progress?.Invoke(done+n,total*2))!=(string)f["sha256"])throw new IOException("backup_verification_failed");
+                            if(CopyShareStream(entry,null,(long)f["bytes"],stageGuard,n=>report(825000+165000*(done+n-total)/Math.Max(1,total)))!=(string)f["sha256"])throw new IOException("backup_verification_failed");
                         done+=(long)f["bytes"];
                     }
                 }
-                stable();File.Move(partial,final);partial=null;return final;
+                stable();CleanupApolloDirectory(root,work);work=null;
+                stable();File.Move(partial,final);partial=null;report(scale);return final;
             }finally{
                 try{var live=device==null?null:probe(device.index);if(live!=null&&live.identity==device.identity){
                     if(partial!=null){NoLinks(root,partial);if(File.Exists(partial))File.Delete(partial);}
-                    if(work!=null)CleanupApolloDirectory(root,work);
                 }}catch(IOException){}catch(UnauthorizedAccessException){}
+                // Internal staging can be cleaned even if the destination USB was unplugged.
+                try{var live=stagingDevice==null?null:probe(stagingDevice.index);
+                    if(work!=null&&live!=null&&live.identity==stagingDevice.identity&&live.path==stagingDevice.path)CleanupApolloDirectory(root,work);
+                }catch(IOException){}catch(UnauthorizedAccessException){}
                 Interlocked.Exchange(ref writing,0);
             }
         }

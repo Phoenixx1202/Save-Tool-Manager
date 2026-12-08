@@ -1,0 +1,7 @@
+Platform logo assets
+
+platform-ps4.png and platform-ps5.png are unchanged copies of the existing
+Duskaryon_V3_PS5/Assets/Images/Game Details/PS4.png and PS5.png.
+Rendered proportionally inside 80 x 32 badges. Scene references preload
+the textures before Legacy access. Trilinear filtering and uncompressed alpha
+follow the existing UI texture import settings.

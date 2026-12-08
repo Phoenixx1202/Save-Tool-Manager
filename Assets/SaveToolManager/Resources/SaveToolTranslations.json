@@ -1,0 +1,1724 @@
+{
+  "entries": [
+    {
+      "pt": "Instalados",
+      "en": "Installed",
+      "es": "Instalados"
+    },
+    {
+      "pt": "Troféus",
+      "en": "Trophies",
+      "es": "Trofeos"
+    },
+    {
+      "pt": "Saves",
+      "en": "Saves",
+      "es": "Partidas"
+    },
+    {
+      "pt": "Jogador",
+      "en": "Player",
+      "es": "Jugador"
+    },
+    {
+      "pt": "Usuário ativo",
+      "en": "Active user",
+      "es": "Usuario activo"
+    },
+    {
+      "pt": "Prévia local",
+      "en": "Local preview",
+      "es": "Vista previa local"
+    },
+    {
+      "pt": "SUA BIBLIOTECA, EM UM SÓ LUGAR",
+      "en": "YOUR LIBRARY, ALL IN ONE PLACE",
+      "es": "TU BIBLIOTECA, EN UN SOLO LUGAR"
+    },
+    {
+      "pt": "Progresso de troféus",
+      "en": "Trophy progress",
+      "es": "Progreso de trofeos"
+    },
+    {
+      "pt": "Buscar jogo ou ID",
+      "en": "Search game or ID",
+      "es": "Buscar juego o ID"
+    },
+    {
+      "pt": "Recentes",
+      "en": "Recent",
+      "es": "Recientes"
+    },
+    {
+      "pt": "Nome A–Z",
+      "en": "Name A–Z",
+      "es": "Nombre A–Z"
+    },
+    {
+      "pt": "Tamanho",
+      "en": "Size",
+      "es": "Tamaño"
+    },
+    {
+      "pt": "Progresso indisponível",
+      "en": "Progress unavailable",
+      "es": "Progreso no disponible"
+    },
+    {
+      "pt": "Nenhum jogo encontrado.",
+      "en": "No games found.",
+      "es": "No se encontraron juegos."
+    },
+    {
+      "pt": "INSTALADOS / INFORMAÇÕES",
+      "en": "INSTALLED / INFORMATION",
+      "es": "INSTALADOS / INFORMACIÓN"
+    },
+    {
+      "pt": "TROFÉUS / CONQUISTAS",
+      "en": "TROPHIES / ACHIEVEMENTS",
+      "es": "TROFEOS / LOGROS"
+    },
+    {
+      "pt": "SAVES / SALVAMENTOS",
+      "en": "SAVES / SLOTS",
+      "es": "PARTIDAS / GUARDADOS"
+    },
+    {
+      "pt": "SAVES / FAZER BACKUP",
+      "en": "SAVES / BACKUP",
+      "es": "PARTIDAS / CREAR COPIA"
+    },
+    {
+      "pt": "SAVES / RESTAURAR",
+      "en": "SAVES / RESTORE",
+      "es": "PARTIDAS / RESTAURAR"
+    },
+    {
+      "pt": "SAVES / CONFIRMAR RESTAURAÇÃO",
+      "en": "SAVES / CONFIRM RESTORE",
+      "es": "PARTIDAS / CONFIRMAR RESTAURACIÓN"
+    },
+    {
+      "pt": "Jogo",
+      "en": "Game",
+      "es": "Juego"
+    },
+    {
+      "pt": "Aplicativo",
+      "en": "Application",
+      "es": "Aplicación"
+    },
+    {
+      "pt": "Iniciar jogo",
+      "en": "Start game",
+      "es": "Iniciar juego"
+    },
+    {
+      "pt": "Iniciar homebrew",
+      "en": "Start homebrew",
+      "es": "Iniciar homebrew"
+    },
+    {
+      "pt": "Iniciar aplicativo",
+      "en": "Start application",
+      "es": "Iniciar aplicación"
+    },
+    {
+      "pt": "Jogo base",
+      "en": "Base game",
+      "es": "Juego base"
+    },
+    {
+      "pt": "Salvamentos locais",
+      "en": "Local saves",
+      "es": "Partidas locales"
+    },
+    {
+      "pt": "Origem",
+      "en": "Source",
+      "es": "Origen"
+    },
+    {
+      "pt": "Destino",
+      "en": "Destination",
+      "es": "Destino"
+    },
+    {
+      "pt": "Informações da instalação",
+      "en": "Installation information",
+      "es": "Información de instalación"
+    },
+    {
+      "pt": "Troféus deste jogo",
+      "en": "Game trophies",
+      "es": "Trofeos del juego"
+    },
+    {
+      "pt": "Dados salvos",
+      "en": "Saved data",
+      "es": "Datos guardados"
+    },
+    {
+      "pt": "Escolher destino",
+      "en": "Choose destination",
+      "es": "Elegir destino"
+    },
+    {
+      "pt": "Escolher backup",
+      "en": "Choose backup",
+      "es": "Elegir copia"
+    },
+    {
+      "pt": "Instalado no PS5",
+      "en": "Installed on PS5",
+      "es": "Instalado en PS5"
+    },
+    {
+      "pt": "Console ou USB",
+      "en": "Console or USB",
+      "es": "Consola o USB"
+    },
+    {
+      "pt": "Console e USB",
+      "en": "Console and USB",
+      "es": "Consola y USB"
+    },
+    {
+      "pt": "Perfil Jogador",
+      "en": "Player profile",
+      "es": "Perfil del jugador"
+    },
+    {
+      "pt": "Instalação",
+      "en": "Installation",
+      "es": "Instalación"
+    },
+    {
+      "pt": "Tamanho instalado",
+      "en": "Installed size",
+      "es": "Tamaño instalado"
+    },
+    {
+      "pt": "Versão",
+      "en": "Version",
+      "es": "Versión"
+    },
+    {
+      "pt": "Armazenamento",
+      "en": "Storage",
+      "es": "Almacenamiento"
+    },
+    {
+      "pt": "Armazenamento do console",
+      "en": "Console storage",
+      "es": "Almacenamiento de la consola"
+    },
+    {
+      "pt": "Armazenamento externo",
+      "en": "External storage",
+      "es": "Almacenamiento externo"
+    },
+    {
+      "pt": "ID do título",
+      "en": "Title ID",
+      "es": "ID del título"
+    },
+    {
+      "pt": "Tipo",
+      "en": "Type",
+      "es": "Tipo"
+    },
+    {
+      "pt": "Estado",
+      "en": "Status",
+      "es": "Estado"
+    },
+    {
+      "pt": "Instalado",
+      "en": "Installed",
+      "es": "Instalado"
+    },
+    {
+      "pt": "Tempo de jogo",
+      "en": "Play time",
+      "es": "Tiempo de juego"
+    },
+    {
+      "pt": "Última sessão",
+      "en": "Last session",
+      "es": "Última sesión"
+    },
+    {
+      "pt": "Resumo informativo do jogo instalado.",
+      "en": "Installed game overview.",
+      "es": "Resumen del juego instalado."
+    },
+    {
+      "pt": "Progresso de troféus indisponível.",
+      "en": "Trophy progress unavailable.",
+      "es": "Progreso de trofeos no disponible."
+    },
+    {
+      "pt": "Platina",
+      "en": "Platinum",
+      "es": "Platino"
+    },
+    {
+      "pt": "Ouro",
+      "en": "Gold",
+      "es": "Oro"
+    },
+    {
+      "pt": "Prata",
+      "en": "Silver",
+      "es": "Plata"
+    },
+    {
+      "pt": "Bronze",
+      "en": "Bronze",
+      "es": "Bronce"
+    },
+    {
+      "pt": "PLATINA",
+      "en": "PLATINUM",
+      "es": "PLATINO"
+    },
+    {
+      "pt": "OURO",
+      "en": "GOLD",
+      "es": "ORO"
+    },
+    {
+      "pt": "PRATA",
+      "en": "SILVER",
+      "es": "PLATA"
+    },
+    {
+      "pt": "BRONZE",
+      "en": "BRONZE",
+      "es": "BRONCE"
+    },
+    {
+      "pt": "Todos",
+      "en": "All",
+      "es": "Todos"
+    },
+    {
+      "pt": "Conquistados",
+      "en": "Earned",
+      "es": "Conseguidos"
+    },
+    {
+      "pt": "Pendentes",
+      "en": "Pending",
+      "es": "Pendientes"
+    },
+    {
+      "pt": "O progresso deste jogo ainda não está disponível.",
+      "en": "Progress is not available for this game yet.",
+      "es": "El progreso de este juego aún no está disponible."
+    },
+    {
+      "pt": "Conecte uma fonte de dados em uma etapa futura.",
+      "en": "A data source will be connected in a later stage.",
+      "es": "Se conectará una fuente de datos en una etapa posterior."
+    },
+    {
+      "pt": "Não foi possível verificar o progresso deste perfil.",
+      "en": "Unable to verify this profile’s progress.",
+      "es": "No se pudo verificar el progreso de este perfil."
+    },
+    {
+      "pt": "Troféu oculto",
+      "en": "Hidden trophy",
+      "es": "Trofeo oculto"
+    },
+    {
+      "pt": "Continue jogando para revelar esta conquista.",
+      "en": "Keep playing to reveal this achievement.",
+      "es": "Sigue jugando para revelar este logro."
+    },
+    {
+      "pt": "Complete os desafios e avance em sua jornada.",
+      "en": "Complete challenges and advance on your journey.",
+      "es": "Completa desafíos y avanza en tu aventura."
+    },
+    {
+      "pt": "Não verificado",
+      "en": "Unverified",
+      "es": "Sin verificar"
+    },
+    {
+      "pt": "Conquistado",
+      "en": "Earned",
+      "es": "Conseguido"
+    },
+    {
+      "pt": "Pendente",
+      "en": "Pending",
+      "es": "Pendiente"
+    },
+    {
+      "pt": "Salvamentos",
+      "en": "Saves",
+      "es": "Partidas guardadas"
+    },
+    {
+      "pt": "Por slot",
+      "en": "By slot",
+      "es": "Por ranura"
+    },
+    {
+      "pt": "Nenhum save encontrado para este perfil.",
+      "en": "No saves found for this profile.",
+      "es": "No se encontraron partidas para este perfil."
+    },
+    {
+      "pt": "Nenhum save encontrado",
+      "en": "No saves found",
+      "es": "No se encontraron partidas"
+    },
+    {
+      "pt": "Troféus: não verificado",
+      "en": "Trophies: unverified",
+      "es": "Trofeos: sin verificar"
+    },
+    {
+      "pt": "Saves: não verificado",
+      "en": "Saves: unverified",
+      "es": "Partidas: sin verificar"
+    },
+    {
+      "pt": "Saves ainda não disponíveis nesta versão.",
+      "en": "Saves are not available in this version yet.",
+      "es": "Las partidas aún no están disponibles en esta versión."
+    },
+    {
+      "pt": "Última atualização",
+      "en": "Last updated",
+      "es": "Última actualización"
+    },
+    {
+      "pt": "Perfil",
+      "en": "Profile",
+      "es": "Perfil"
+    },
+    {
+      "pt": "Console",
+      "en": "Console",
+      "es": "Consola"
+    },
+    {
+      "pt": "Fazer backup",
+      "en": "Backup",
+      "es": "Crear copia"
+    },
+    {
+      "pt": "Restaurar save",
+      "en": "Restore save",
+      "es": "Restaurar partida"
+    },
+    {
+      "pt": "Backup no armazenamento do console",
+      "en": "Backup in console storage",
+      "es": "Copia en el almacenamiento de la consola"
+    },
+    {
+      "pt": "Dispositivo USB de demonstração",
+      "en": "Demo USB device",
+      "es": "Dispositivo USB de demostración"
+    },
+    {
+      "pt": "DESTINO DO BACKUP",
+      "en": "BACKUP DESTINATION",
+      "es": "DESTINO DE LA COPIA"
+    },
+    {
+      "pt": "Slot de origem",
+      "en": "Source slot",
+      "es": "Ranura de origen"
+    },
+    {
+      "pt": "Slot de destino",
+      "en": "Destination slot",
+      "es": "Ranura de destino"
+    },
+    {
+      "pt": "Tamanho do backup",
+      "en": "Backup size",
+      "es": "Tamaño de la copia"
+    },
+    {
+      "pt": "Espaço disponível",
+      "en": "Available space",
+      "es": "Espacio disponible"
+    },
+    {
+      "pt": "BACKUP SELECIONADO",
+      "en": "SELECTED BACKUP",
+      "es": "COPIA SELECCIONADA"
+    },
+    {
+      "pt": "Criado em",
+      "en": "Created",
+      "es": "Fecha de creación"
+    },
+    {
+      "pt": "Confirmar restauração",
+      "en": "Confirm restore",
+      "es": "Confirmar restauración"
+    },
+    {
+      "pt": "Restauração não implementada nesta prévia visual.",
+      "en": "Restore is not implemented in this visual preview.",
+      "es": "La restauración no está implementada en esta vista previa."
+    },
+    {
+      "pt": "Revisar restauração",
+      "en": "Review restore",
+      "es": "Revisar restauración"
+    },
+    {
+      "pt": "Conteúdo",
+      "en": "Contents",
+      "es": "Contenido"
+    },
+    {
+      "pt": "SLOT QUE SERÁ SUBSTITUÍDO",
+      "en": "SLOT TO BE REPLACED",
+      "es": "RANURA QUE SE REEMPLAZARÁ"
+    },
+    {
+      "pt": "Prévia visual · nenhuma alteração de dados será executada.",
+      "en": "Visual preview · no data will be changed.",
+      "es": "Vista previa · no se modificarán los datos."
+    },
+    {
+      "pt": "Prévia visual · dados de demonstração",
+      "en": "Visual preview · demo data",
+      "es": "Vista previa · datos de demostración"
+    },
+    {
+      "pt": "Voltar",
+      "en": "Back",
+      "es": "Volver"
+    },
+    {
+      "pt": "Detalhes",
+      "en": "Details",
+      "es": "Detalles"
+    },
+    {
+      "pt": "Buscar",
+      "en": "Search",
+      "es": "Buscar"
+    },
+    {
+      "pt": "Ordenar",
+      "en": "Sort",
+      "es": "Ordenar"
+    },
+    {
+      "pt": "Ocultar novamente",
+      "en": "Hide again",
+      "es": "Ocultar de nuevo"
+    },
+    {
+      "pt": "Revelar ocultos",
+      "en": "Reveal hidden",
+      "es": "Revelar ocultos"
+    },
+    {
+      "pt": "Confirmar",
+      "en": "Confirm",
+      "es": "Confirmar"
+    },
+    {
+      "pt": "Atualizar",
+      "en": "Refresh",
+      "es": "Actualizar"
+    },
+    {
+      "pt": "Atualizar biblioteca",
+      "en": "Refresh library",
+      "es": "Actualizar biblioteca"
+    },
+    {
+      "pt": "Lendo dados do console…",
+      "en": "Reading console data…",
+      "es": "Leyendo datos de la consola…"
+    },
+    {
+      "pt": "Leitura parcial · alguns dados indisponíveis",
+      "en": "Partial read · some data unavailable",
+      "es": "Lectura parcial · algunos datos no disponibles"
+    },
+    {
+      "pt": "Dados locais do console",
+      "en": "Local console data",
+      "es": "Datos locales de la consola"
+    },
+    {
+      "pt": "Usuário ativo indisponível · progresso não verificado",
+      "en": "Active user unavailable · progress unverified",
+      "es": "Usuario activo no disponible · progreso sin verificar"
+    },
+    {
+      "pt": "Não foi possível ler o console. Verifique o serviço de acesso e tente novamente.",
+      "en": "Unable to read the console. Check the access service and try again.",
+      "es": "No se pudo leer la consola. Comprueba el servicio de acceso e inténtalo de nuevo."
+    },
+    {
+      "pt": "Lendo biblioteca…",
+      "en": "Reading library…",
+      "es": "Leyendo biblioteca…"
+    },
+    {
+      "pt": "Biblioteca do PS5",
+      "en": "PS5 library",
+      "es": "Biblioteca de PS5"
+    },
+    {
+      "pt": "Iniciando aplicativo…",
+      "en": "Starting application…",
+      "es": "Iniciando aplicación…"
+    },
+    {
+      "pt": "Falha ao iniciar: {0}",
+      "en": "Unable to start: {0}",
+      "es": "Error al iniciar: {0}"
+    },
+    {
+      "pt": "Progresso principal",
+      "en": "Main progress",
+      "es": "Progreso principal"
+    },
+    {
+      "pt": "Salvamento automático",
+      "en": "Autosave",
+      "es": "Guardado automático"
+    },
+    {
+      "pt": "Novo jogo +",
+      "en": "New game +",
+      "es": "Nueva partida +"
+    },
+    {
+      "pt": "Automático",
+      "en": "Automatic",
+      "es": "Automático"
+    },
+    {
+      "pt": "Manual",
+      "en": "Manual",
+      "es": "Manual"
+    },
+    {
+      "pt": "Backup mais recente",
+      "en": "Latest backup",
+      "es": "Copia más reciente"
+    },
+    {
+      "pt": "Backup da jornada",
+      "en": "Journey backup",
+      "es": "Copia de la aventura"
+    },
+    {
+      "pt": "Backup anterior",
+      "en": "Previous backup",
+      "es": "Copia anterior"
+    },
+    {
+      "pt": "Backup de segurança",
+      "en": "Safety backup",
+      "es": "Copia de seguridad"
+    },
+    {
+      "pt": "O início da jornada",
+      "en": "The journey begins",
+      "es": "El inicio de la aventura"
+    },
+    {
+      "pt": "Primeiros passos",
+      "en": "First steps",
+      "es": "Primeros pasos"
+    },
+    {
+      "pt": "Além do horizonte",
+      "en": "Beyond the horizon",
+      "es": "Más allá del horizonte"
+    },
+    {
+      "pt": "Sem olhar para trás",
+      "en": "No looking back",
+      "es": "Sin mirar atrás"
+    },
+    {
+      "pt": "Explorador",
+      "en": "Explorer",
+      "es": "Explorador"
+    },
+    {
+      "pt": "Segredos revelados",
+      "en": "Secrets revealed",
+      "es": "Secretos revelados"
+    },
+    {
+      "pt": "Força e coragem",
+      "en": "Strength and courage",
+      "es": "Fuerza y valor"
+    },
+    {
+      "pt": "Uma nova história",
+      "en": "A new story",
+      "es": "Una nueva historia"
+    },
+    {
+      "pt": "Desafio superado",
+      "en": "Challenge overcome",
+      "es": "Desafío superado"
+    },
+    {
+      "pt": "Colecionador",
+      "en": "Collector",
+      "es": "Coleccionista"
+    },
+    {
+      "pt": "A última fronteira",
+      "en": "The final frontier",
+      "es": "La última frontera"
+    },
+    {
+      "pt": "Todos os caminhos",
+      "en": "All paths",
+      "es": "Todos los caminos"
+    },
+    {
+      "pt": "Uma jornada completa",
+      "en": "A complete journey",
+      "es": "Una aventura completa"
+    },
+    {
+      "pt": "troféus",
+      "en": "trophies",
+      "es": "trofeos"
+    },
+    {
+      "pt": "saves",
+      "en": "saves",
+      "es": "partidas"
+    },
+    {
+      "pt": "{0} / {1} conquistados",
+      "en": "{0} / {1} earned",
+      "es": "{0} / {1} conseguidos"
+    },
+    {
+      "pt": "{0} / {1} conquistados   ·   {2}",
+      "en": "{0} / {1} earned   ·   {2}",
+      "es": "{0} / {1} conseguidos   ·   {2}"
+    },
+    {
+      "pt": "{0} de {1} troféus conquistados",
+      "en": "{0} of {1} trophies earned",
+      "es": "{0} de {1} trofeos conseguidos"
+    },
+    {
+      "pt": "{0} troféus pendentes",
+      "en": "{0} trophies pending",
+      "es": "{0} trofeos pendientes"
+    },
+    {
+      "pt": "{0} troféus",
+      "en": "{0} trophies",
+      "es": "{0} trofeos"
+    },
+    {
+      "pt": "{0} saves · {1} MB",
+      "en": "{0} saves · {1} MB",
+      "es": "{0} partidas · {1} MB"
+    },
+    {
+      "pt": "Sem suporte a {0}",
+      "en": "No support for {0}",
+      "es": "Sin soporte para {0}"
+    },
+    {
+      "pt": "Este título não oferece {0}.",
+      "en": "This title does not support {0}.",
+      "es": "Este título no admite {0}."
+    },
+    {
+      "pt": "O suporte a {0} deste título ainda não foi verificado.",
+      "en": "Support for {0} has not been verified for this title.",
+      "es": "Aún no se ha verificado la compatibilidad de este título con {0}."
+    },
+    {
+      "pt": "{0} · prévia visual, operação não implementada.",
+      "en": "{0} · visual preview, operation not implemented.",
+      "es": "{0} · vista previa, operación no implementada."
+    },
+    {
+      "pt": "Salvamento {0}",
+      "en": "Save {0}",
+      "es": "Partida {0}"
+    },
+    {
+      "pt": "Hoje, {0}",
+      "en": "Today, {0}",
+      "es": "Hoy, {0}"
+    },
+    {
+      "pt": "Ontem, {0}",
+      "en": "Yesterday, {0}",
+      "es": "Ayer, {0}"
+    },
+    {
+      "pt": "{0} livres",
+      "en": "{0} free",
+      "es": "{0} libres"
+    },
+    {
+      "pt": "Salvar no {0}",
+      "en": "Save to {0}",
+      "es": "Guardar en {0}"
+    },
+    {
+      "pt": "Restaurar no slot {0}",
+      "en": "Restore to slot {0}",
+      "es": "Restaurar en la ranura {0}"
+    },
+    {
+      "pt": "Os dados atuais do slot {0} serão substituídos pelo backup selecionado.",
+      "en": "The current data in slot {0} will be replaced by the selected backup.",
+      "es": "Los datos actuales de la ranura {0} se reemplazarán por la copia seleccionada."
+    },
+    {
+      "pt": "Jogo base · {0} troféus",
+      "en": "Base game · {0} trophies",
+      "es": "Juego base · {0} trofeos"
+    },
+    {
+      "pt": "Coleção · {0} troféus",
+      "en": "Collection · {0} trophies",
+      "es": "Colección · {0} trofeos"
+    },
+    {
+      "pt": "Coleção",
+      "en": "Collection",
+      "es": "Colección"
+    },
+    {
+      "pt": "Perfil ativo",
+      "en": "Active profile",
+      "es": "Perfil activo"
+    },
+    {
+      "pt": "Nenhum título PS5 encontrado.",
+      "en": "No PS5 titles found.",
+      "es": "No se encontraron títulos de PS5."
+    },
+    {
+      "pt": "invalid_title",
+      "en": "Invalid title",
+      "es": "Título no válido"
+    },
+    {
+      "pt": "active_user_changed",
+      "en": "Active user changed. Refresh the library.",
+      "es": "El usuario activo cambió. Actualiza la biblioteca."
+    },
+    {
+      "pt": "system_access_unavailable",
+      "en": "Console access unavailable",
+      "es": "Acceso a la consola no disponible"
+    },
+    {
+      "pt": "console_only",
+      "en": "Available on PS5 only",
+      "es": "Disponible solo en PS5"
+    },
+    {
+      "pt": "Pasta do aplicativo indisponível",
+      "en": "Application folder unavailable",
+      "es": "Carpeta de la aplicación no disponible"
+    },
+    {
+      "pt": "Sessões registradas no console",
+      "en": "Sessions recorded on this console",
+      "es": "Sesiones registradas en esta consola"
+    },
+    {
+      "es": "Menú",
+      "pt": "Menu",
+      "en": "Menu"
+    },
+    {
+      "es": "Activo",
+      "pt": "Ativo",
+      "en": "Active"
+    },
+    {
+      "es": "Inactivo",
+      "pt": "Inativo",
+      "en": "Inactive"
+    },
+    {
+      "pt": "Sair?",
+      "es": "¿Salir?",
+      "en": "Exit?"
+    },
+    {
+      "pt": "Sair",
+      "es": "Salir",
+      "en": "Exit"
+    },
+    {
+      "pt": "Sair do aplicativo",
+      "es": "Salir de la aplicación",
+      "en": "Exit application"
+    },
+    {
+      "pt": "Voltar à tela inicial do PS5.",
+      "es": "Volver a la pantalla de inicio de PS5.",
+      "en": "Return to the PS5 home screen."
+    },
+    {
+      "pt": "Saindo…",
+      "es": "Saliendo…",
+      "en": "Exiting…"
+    },
+    {
+      "pt": "Não foi possível encerrar. Tente novamente ou volte.",
+      "es": "No se pudo cerrar la aplicación. Inténtalo de nuevo o vuelve.",
+      "en": "Could not close the application. Try again or go back."
+    },
+    {
+      "pt": "Prévia no Editor · o aplicativo não será encerrado.",
+      "es": "Vista previa del Editor · la aplicación no se cerrará.",
+      "en": "Editor preview · the application will not close."
+    },
+    {
+      "pt": "Ativar usuário",
+      "en": "Activate user",
+      "es": "Activar usuario"
+    },
+    {
+      "pt": "Ativar usuário?",
+      "en": "Activate user?",
+      "es": "¿Activar usuario?"
+    },
+    {
+      "pt": "Este usuário já está ativado.",
+      "en": "This user is already activated.",
+      "es": "Este usuario ya está activado."
+    },
+    {
+      "pt": "Não foi possível verificar a ativação deste usuário.",
+      "en": "Could not verify activation for this user.",
+      "es": "No se pudo verificar la activación de este usuario."
+    },
+    {
+      "pt": "Ativação offline da conta neste console.",
+      "en": "Offline account activation on this console.",
+      "es": "Activación sin conexión de la cuenta en esta consola."
+    },
+    {
+      "pt": "Ativar esta conta offline neste PS5. Após concluir, reinicie o console.",
+      "en": "Activate this account offline on this PS5. Restart the console when complete.",
+      "es": "Activar esta cuenta sin conexión en esta PS5. Al finalizar, reinicia la consola."
+    },
+    {
+      "pt": "Usuário ativado. Reinicie o console para aplicar.",
+      "en": "User activated. Restart the console to apply.",
+      "es": "Usuario activado. Reinicia la consola para aplicar."
+    },
+    {
+      "pt": "Prévia no Editor · nenhuma conta será alterada.",
+      "en": "Editor preview · no accounts will be changed.",
+      "es": "Vista previa del Editor · no se modificará ninguna cuenta."
+    },
+    {
+      "pt": "A ativação não foi concluída e os dados originais não puderam ser restaurados. Consulte o backup em /data/SaveToolManager/activation.",
+      "en": "Activation did not complete and the original data could not be restored. Check the backup in /data/SaveToolManager/activation.",
+      "es": "La activación no se completó y no se pudieron restaurar los datos originales. Consulta la copia en /data/SaveToolManager/activation."
+    },
+    {
+      "pt": "Não foi possível ativar. Os dados serão verificados antes de tentar novamente.",
+      "en": "Could not activate. Data will be verified before retrying.",
+      "es": "No se pudo activar. Se verificarán los datos antes de reintentar."
+    },
+    {
+      "pt": "Status do Usuário",
+      "en": "User Status",
+      "es": "Estado del usuario"
+    },
+    {
+      "pt": "Save do PS5",
+      "en": "PS5 save",
+      "es": "Save de PS5"
+    },
+    {
+      "pt": "Save marcado como danificado",
+      "en": "Save marked as damaged",
+      "es": "Save marcado como dañado"
+    },
+    {
+      "pt": "Backup e restauração ainda não disponíveis.",
+      "en": "Backup and restore are not available yet.",
+      "es": "Las copias de seguridad y la restauración aún no están disponibles."
+    },
+    {
+      "pt": "Metadados indisponíveis · exibindo dados do arquivo.",
+      "en": "Metadata unavailable · showing file information.",
+      "es": "Metadatos no disponibles · mostrando información del archivo."
+    },
+    {
+      "pt": "Não foi possível concluir a leitura dos saves deste perfil.",
+      "en": "Could not finish reading saves for this profile.",
+      "es": "No se pudo completar la lectura de saves de este perfil."
+    },
+    {
+      "pt": "{0} saves · {1}",
+      "en": "{0} saves · {1}",
+      "es": "{0} saves · {1}"
+    },
+    {
+      "pt": "Restauração ainda não disponível.",
+      "en": "Restore is not available yet.",
+      "es": "La restauración aún no está disponible."
+    },
+    {
+      "pt": "Conecte um dispositivo USB para salvar o backup.",
+      "en": "Connect a USB device to save the backup.",
+      "es": "Conecta un dispositivo USB para guardar la copia."
+    },
+    {
+      "pt": "Dispositivo USB conectado",
+      "en": "Connected USB device",
+      "es": "Dispositivo USB conectado"
+    },
+    {
+      "pt": "Destino de backup indisponível.",
+      "en": "Backup destination unavailable.",
+      "es": "Destino de copia no disponible."
+    },
+    {
+      "pt": "Espaço não informado",
+      "en": "Free space unavailable",
+      "es": "Espacio no disponible"
+    },
+    {
+      "pt": "Feche o jogo antes de fazer o backup.",
+      "en": "Close the game before backing up.",
+      "es": "Cierra el juego antes de crear la copia."
+    },
+    {
+      "pt": "Cancelando backup…",
+      "en": "Canceling backup…",
+      "es": "Cancelando copia…"
+    },
+    {
+      "pt": "Copiando e verificando backup… {0}%",
+      "en": "Copying and verifying backup… {0}%",
+      "es": "Copiando y verificando copia… {0}%"
+    },
+    {
+      "pt": "O usuário mudou. Abra novamente os saves.",
+      "en": "The user changed. Reopen Saves.",
+      "es": "El usuario cambió. Vuelve a abrir Saves."
+    },
+    {
+      "pt": "Acesso ao console indisponível.",
+      "en": "Console access unavailable.",
+      "es": "Acceso al sistema no disponible."
+    },
+    {
+      "pt": "Backup concluído no {0}.",
+      "en": "Backup completed on {0}.",
+      "es": "Copia completada en {0}."
+    },
+    {
+      "pt": "Backup cancelado.",
+      "en": "Backup canceled.",
+      "es": "Copia cancelada."
+    },
+    {
+      "pt": "Backup disponível somente no console.",
+      "en": "Backup is only available on the console.",
+      "es": "La copia solo está disponible en la consola."
+    },
+    {
+      "pt": "O dispositivo foi removido ou alterado. Backup não concluído.",
+      "en": "The device was removed or changed. Backup not completed.",
+      "es": "El dispositivo se desconectó o cambió. Copia no completada."
+    },
+    {
+      "pt": "O save mudou durante a cópia. Feche o jogo e tente novamente.",
+      "en": "The save changed during copying. Close the game and try again.",
+      "es": "El save cambió durante la copia. Cierra el juego e inténtalo de nuevo."
+    },
+    {
+      "pt": "Espaço insuficiente para o backup.",
+      "en": "Not enough space for the backup.",
+      "es": "No hay espacio suficiente para la copia."
+    },
+    {
+      "pt": "Falha na verificação do backup. Tente novamente.",
+      "en": "Backup verification failed. Try again.",
+      "es": "Error al verificar la copia. Inténtalo de nuevo."
+    },
+    {
+      "pt": "Não foi possível concluir o backup. Verifique espaço, formato e acesso ao destino.",
+      "en": "Could not finish the backup. Check destination space, format and access.",
+      "es": "No se pudo completar la copia. Comprueba el espacio, formato y acceso al destino."
+    },
+    {
+      "pt": "Nenhum backup encontrado neste destino.",
+      "en": "No backups found at this destination.",
+      "es": "No se encontraron copias en este destino."
+    },
+    {
+      "pt": "Lendo backups…",
+      "en": "Reading backups…",
+      "es": "Leyendo copias…"
+    },
+    {
+      "pt": "Verificando backup… {0}%",
+      "en": "Verifying backup… {0}%",
+      "es": "Verificando copia… {0}%"
+    },
+    {
+      "pt": "Criando cópia de segurança… {0}%",
+      "en": "Creating safety backup… {0}%",
+      "es": "Creando copia de seguridad… {0}%"
+    },
+    {
+      "pt": "Preparando restauração… {0}%",
+      "en": "Preparing restoration… {0}%",
+      "es": "Preparando restauración… {0}%"
+    },
+    {
+      "pt": "Verificando cópia… {0}%",
+      "en": "Verifying copy… {0}%",
+      "es": "Verificando copia… {0}%"
+    },
+    {
+      "pt": "Conferindo slot atual… {0}%",
+      "en": "Checking current slot… {0}%",
+      "es": "Comprobando slot actual… {0}%"
+    },
+    {
+      "pt": "Aplicando restauração…",
+      "en": "Applying restoration…",
+      "es": "Aplicando restauración…"
+    },
+    {
+      "pt": "Cancelando restauração…",
+      "en": "Canceling restoration…",
+      "es": "Cancelando restauración…"
+    },
+    {
+      "pt": "Save restaurado com aviso. Cópia de segurança preservada; consulte o log.",
+      "en": "Save restored with a warning. Safety backup preserved; see the log.",
+      "es": "Partida restaurada con un aviso. Copia de seguridad conservada; consulta el registro."
+    },
+    {
+      "pt": "Save restaurado. Cópia de segurança salva no console.",
+      "en": "Save restored. Safety backup saved on the console.",
+      "es": "Partida restaurada. Copia de seguridad guardada en la consola."
+    },
+    {
+      "pt": "Restauração cancelada. O slot não foi substituído.",
+      "en": "Restoration canceled. The slot was not replaced.",
+      "es": "Restauración cancelada. El slot no se ha sustituido."
+    },
+    {
+      "pt": "Backup incompatível com este usuário, jogo ou slot.",
+      "en": "Backup is incompatible with this user, game or slot.",
+      "es": "Copia incompatible con este usuario, juego o slot."
+    },
+    {
+      "pt": "Restauração não concluída. O slot não foi substituído; consulte o log.",
+      "en": "Restoration did not complete. The slot was not replaced; see the log.",
+      "es": "Restauración incompleta. El slot no se ha sustituido; consulta el registro."
+    },
+    {
+      "pt": "Restauração disponível somente no console.",
+      "en": "Restoration is only available on the console.",
+      "es": "La restauración solo está disponible en la consola."
+    },
+    {
+      "pt": "Feche o jogo. O slot será substituído após uma cópia de segurança automática.",
+      "en": "Close the game. The slot will be replaced after an automatic safety backup.",
+      "es": "Cierra el juego. El slot se sustituirá tras una copia de seguridad automática."
+    },
+    {
+      "pt": "Somente backup",
+      "en": "Backup only",
+      "es": "Solo copia de seguridad"
+    },
+    {
+      "pt": "{0} backups disponíveis",
+      "en": "{0} backups available",
+      "es": "{0} copias disponibles"
+    },
+    {
+      "pt": "O save local foi apagado. Os backups continuam disponíveis.",
+      "en": "The local save was deleted. Backups are still available.",
+      "es": "La partida local se eliminó. Las copias siguen disponibles."
+    },
+    {
+      "pt": "SLOT QUE SERÁ CRIADO",
+      "en": "SLOT TO CREATE",
+      "es": "RANURA QUE SE CREARÁ"
+    },
+    {
+      "pt": "Feche o jogo. O slot será criado na sua conta a partir deste backup.",
+      "en": "Close the game. The slot will be created in your account from this backup.",
+      "es": "Cierra el juego. Se creará la ranura en tu cuenta a partir de esta copia de seguridad."
+    },
+    {
+      "pt": "Save recuperado e registrado no console.",
+      "en": "Save recovered and registered on the console.",
+      "es": "Partida recuperada y registrada en la consola."
+    },
+    {
+      "pt": "Metadados insuficientes. Crie um save no jogo, feche-o e tente restaurar novamente.",
+      "en": "Missing metadata. Create a save in the game, close it, then restore again.",
+      "es": "Faltan metadatos. Crea una partida en el juego, ciérralo e intenta restaurar de nuevo."
+    },
+    {
+      "pt": "O backup pertence a outra conta. Recuperação não realizada.",
+      "en": "The backup belongs to another account. Recovery was not performed.",
+      "es": "La copia pertenece a otra cuenta. No se realizó la recuperación."
+    },
+    {
+      "pt": "Não foi possível registrar o slot. Feche o jogo e confira o log.",
+      "en": "Could not register the slot. Close the game and check the log.",
+      "es": "No se pudo registrar la ranura. Cierra el juego y consulta el registro."
+    },
+    {
+      "pt": "Save externo",
+      "en": "External save",
+      "es": "Partida externa"
+    },
+    {
+      "pt": "{0} saves externos",
+      "en": "{0} external saves",
+      "es": "{0} partidas externas"
+    },
+    {
+      "pt": "Importação disponível",
+      "en": "Import available",
+      "es": "Importación disponible"
+    },
+    {
+      "pt": "Ver saves externos",
+      "en": "View external saves",
+      "es": "Ver partidas externas"
+    },
+    {
+      "pt": "Escolha um arquivo para importar para sua conta.",
+      "en": "Choose a file to import into your account.",
+      "es": "Elige un archivo para importar a tu cuenta."
+    },
+    {
+      "pt": "SAVE EXTERNO",
+      "en": "EXTERNAL SAVE",
+      "es": "PARTIDA EXTERNA"
+    },
+    {
+      "pt": "Conta de destino",
+      "en": "Destination account",
+      "es": "Cuenta de destino"
+    },
+    {
+      "pt": "Importar para minha conta",
+      "en": "Import to my account",
+      "es": "Importar a mi cuenta"
+    },
+    {
+      "pt": "O original será preservado. A restauração será confirmada depois.",
+      "en": "The original will be preserved. Restore will be confirmed separately.",
+      "es": "Se conservará el original. La restauración se confirmará después."
+    },
+    {
+      "pt": "SAVES / IMPORTAR",
+      "en": "SAVES / IMPORT",
+      "es": "PARTIDAS / IMPORTAR"
+    },
+    {
+      "pt": "Confirmar importação",
+      "en": "Confirm import",
+      "es": "Confirmar importación"
+    },
+    {
+      "pt": "Revisar importação",
+      "en": "Review import",
+      "es": "Revisar importación"
+    },
+    {
+      "pt": "CÓPIA PARA SUA CONTA",
+      "en": "COPY FOR YOUR ACCOUNT",
+      "es": "COPIA PARA TU CUENTA"
+    },
+    {
+      "pt": "Uma cópia será adaptada à sua conta e salva no Console. Nenhum save local será substituído nesta etapa.",
+      "en": "A copy will be adapted to your account and saved on Console. No local save will be replaced at this step.",
+      "es": "Se adaptará una copia a tu cuenta y se guardará en Consola. No se reemplazará ninguna partida local en este paso."
+    },
+    {
+      "pt": "Preparando importação… {0}%",
+      "en": "Preparing import… {0}%",
+      "es": "Preparando importación… {0}%"
+    },
+    {
+      "pt": "Adaptando save à sua conta…",
+      "en": "Adapting save to your account…",
+      "es": "Adaptando partida a tu cuenta…"
+    },
+    {
+      "pt": "Ative sua conta antes de importar um save.",
+      "en": "Activate your account before importing a save.",
+      "es": "Activa tu cuenta antes de importar una partida."
+    },
+    {
+      "pt": "Save importado para sua conta. Selecione Restaurar para aplicá-lo.",
+      "en": "Save imported to your account. Select Restore to apply it.",
+      "es": "Partida importada a tu cuenta. Selecciona Restaurar para aplicarla."
+    },
+    {
+      "pt": "Importação cancelada. Seus saves não foram alterados.",
+      "en": "Import cancelled. Your saves were not changed.",
+      "es": "Importación cancelada. Tus partidas no se modificaron."
+    },
+    {
+      "pt": "O jogo ou slot interno não corresponde à pasta selecionada.",
+      "en": "The internal game or slot does not match the selected folder.",
+      "es": "El juego o la ranura interna no coincide con la carpeta seleccionada."
+    },
+    {
+      "pt": "Não foi possível desmontar a cópia. Reinicie o aplicativo antes de tentar novamente.",
+      "en": "Could not unmount the copy. Restart the application before retrying.",
+      "es": "No se pudo desmontar la copia. Reinicia la aplicación antes de reintentar."
+    },
+    {
+      "pt": "Não foi possível abrir os metadados deste save no console. Consulte o log.",
+      "en": "Could not open this save's metadata on the console. Check the log.",
+      "es": "No se pudieron abrir los metadatos de esta partida en la consola. Consulta el registro."
+    },
+    {
+      "pt": "Importação não concluída. O original e os saves locais foram preservados.",
+      "en": "Import did not complete. The original and local saves were preserved.",
+      "es": "La importación no se completó. Se conservaron el original y las partidas locales."
+    },
+    {
+      "pt": "A importação entre contas precisa de um serviço de montagem compatível. Nenhum save foi alterado.",
+      "en": "Importing between accounts requires a compatible mount service. No saves were changed.",
+      "es": "La importación entre cuentas requiere un servicio de montaje compatible. No se modificaron partidas."
+    },
+    {
+      "pt": "O carregador de payloads local não está disponível. Ative-o e tente novamente.",
+      "en": "The local payload loader is unavailable. Enable it and try again.",
+      "es": "El cargador local de payloads no está disponible. Actívalo e inténtalo de nuevo."
+    },
+    {
+      "pt": "O serviço de importação ainda está ocupado. Aguarde e tente novamente.",
+      "en": "The import service is still busy. Wait and try again.",
+      "es": "El servicio de importación sigue ocupado. Espera e inténtalo de nuevo."
+    },
+    {
+      "pt": "O serviço de importação não iniciou. Consulte o log.",
+      "en": "The import service did not start. Check the log.",
+      "es": "El servicio de importación no se inició. Consulta el registro."
+    },
+    {
+      "pt": "O serviço de importação está ausente ou inválido. Reinstale o aplicativo.",
+      "en": "The import service is missing or invalid. Reinstall the application.",
+      "es": "El servicio de importación falta o no es válido. Reinstala la aplicación."
+    },
+    {
+      "pt": "Importação disponível somente no console.",
+      "en": "Import is available only on the console.",
+      "es": "La importación solo está disponible en la consola."
+    },
+    {
+      "pt": "Não instalado",
+      "en": "Not installed",
+      "es": "No instalado"
+    },
+    {
+      "pt": "Jogo não instalado. Os saves continuam disponíveis para importação.",
+      "en": "Game not installed. Saves are still available to import.",
+      "es": "Juego no instalado. Las partidas siguen disponibles para importar."
+    },
+    {
+      "pt": "Save de outro usuário",
+      "en": "Save from another user",
+      "es": "Partida de otro usuario"
+    },
+    {
+      "pt": "Instale o jogo correspondente antes de restaurar este backup.",
+      "en": "Install the matching game before restoring this backup.",
+      "es": "Instala el juego correspondiente antes de restaurar esta copia."
+    },
+    {
+      "pt": "Save do PS4",
+      "en": "PS4 save",
+      "es": "Save de PS4"
+    },
+    {
+      "pt": "Ver backups",
+      "en": "View backups",
+      "es": "Ver copias de seguridad"
+    },
+    {
+      "pt": "PS4 · Leitura e backup disponíveis.",
+      "en": "PS4 · Reading and backup available.",
+      "es": "PS4 · Lectura y copia de seguridad disponibles."
+    },
+    {
+      "pt": "Restauração de PS4 ainda não disponível.",
+      "en": "PS4 restore is not available yet.",
+      "es": "La restauración de PS4 aún no está disponible."
+    },
+    {
+      "pt": "A chave do save PS4 está ausente ou inválida. Backup não realizado.",
+      "en": "The PS4 save key is missing or invalid. Backup was not created.",
+      "es": "La clave del save de PS4 falta o no es válida. No se creó la copia."
+    },
+    {
+      "pt": "SAVES / BACKUPS",
+      "en": "SAVES / BACKUPS",
+      "es": "SAVES / COPIAS DE SEGURIDAD"
+    },
+    {
+      "pt": "Jogo não instalado. Os backups continuam disponíveis para consulta.",
+      "en": "Game not installed. Backups remain available to view.",
+      "es": "Juego no instalado. Las copias siguen disponibles para consultar."
+    },
+    {
+      "pt": "A restauração foi interrompida. Reinicie o aplicativo para recuperar o par original. A cópia de segurança foi preservada.",
+      "en": "Restore was interrupted. Restart the app to recover the original pair. The safety backup was preserved.",
+      "es": "La restauración se interrumpió. Reinicia la aplicación para recuperar el par original. La copia de seguridad se conservó."
+    },
+    {
+      "pt": "Dados do jogo",
+      "en": "Game data",
+      "es": "Datos del juego"
+    },
+    {
+      "pt": "Não foi possível abrir a chave deste save PS4 neste console. O original foi preservado.",
+      "en": "Could not open this PS4 save key on this console. The original was preserved.",
+      "es": "No se pudo abrir la clave de esta partida PS4 en esta consola. Se ha conservado el original."
+    },
+    {
+      "pt": "O save do Apollo é maior que o espaço permitido para este slot.",
+      "en": "The Apollo save exceeds the size allowed for this slot.",
+      "es": "La partida de Apollo supera el tamaño permitido para esta ranura."
+    },
+    {
+      "pt": "O ZIP do Apollo não contém um save completo e compatível.",
+      "en": "The Apollo ZIP does not contain a complete, compatible save.",
+      "es": "El ZIP de Apollo no contiene una partida completa y compatible."
+    },
+    {
+      "pt": "Não foi possível copiar os arquivos do Apollo para a cópia do slot. Confira o espaço e o log.",
+      "en": "Could not copy the Apollo files into the slot copy. Check storage space and the log.",
+      "es": "No se pudieron copiar los archivos de Apollo a la copia de la ranura. Revisa el espacio y el registro."
+    },
+    {
+      "pt": "Este slot está incompleto no console. O arquivo existente foi preservado.",
+      "en": "This slot is incomplete on the console. The existing file was preserved.",
+      "es": "Esta ranura está incompleta en la consola. Se conservó el archivo existente."
+    },
+    {
+      "pt": "Não foi possível identificar este console para criar o slot. Nenhum save foi alterado.",
+      "en": "Could not identify this console to create the slot. No saves were changed.",
+      "es": "No se pudo identificar esta consola para crear la ranura. No se modificó ninguna partida."
+    },
+    {
+      "pt": "Os dados para criar este slot são inválidos ou já existe uma cópia em preparação. Consulte o log.",
+      "en": "The slot creation data is invalid or a working copy already exists. Check the log.",
+      "es": "Los datos para crear esta ranura no son válidos o ya existe una copia en preparación. Consulta el registro."
+    },
+    {
+      "pt": "Não foi possível criar o contêiner deste save PS4. Consulte o log.",
+      "en": "Could not create this PS4 save container. Check the log.",
+      "es": "No se pudo crear el contenedor de esta partida PS4. Consulta el registro."
+    },
+    {
+      "pt": "Não foi possível preparar os metadados do novo slot. Consulte o log.",
+      "en": "Could not prepare the new slot metadata. Check the log.",
+      "es": "No se pudieron preparar los metadatos de la nueva ranura. Consulta el registro."
+    },
+    {
+      "pt": "Selecione apenas saves externos para importar ou backups da sua conta para restaurar.",
+      "en": "Select external saves to import or your own backups to restore.",
+      "es": "Selecciona saves externos para importar o backups de tu cuenta para restaurar."
+    },
+    {
+      "pt": "Selecione somente uma cópia por slot. Desmarque a anterior para escolher outra.",
+      "en": "Select only one copy per slot. Deselect the previous copy to choose another.",
+      "es": "Selecciona solo una copia por slot. Desmarca la anterior para elegir otra."
+    },
+    {
+      "pt": "Selecione ao menos um save.",
+      "en": "Select at least one save.",
+      "es": "Selecciona al menos un save."
+    },
+    {
+      "pt": "{0} saves selecionados",
+      "en": "{0} saves selected",
+      "es": "{0} saves seleccionados"
+    },
+    {
+      "pt": "{0} slots selecionados",
+      "en": "{0} slots selected",
+      "es": "{0} slots seleccionados"
+    },
+    {
+      "pt": "{0} selecionados",
+      "en": "{0} selected",
+      "es": "{0} seleccionados"
+    },
+    {
+      "pt": "Adaptar à sua conta",
+      "en": "Adapt to your account",
+      "es": "Adaptar a tu cuenta"
+    },
+    {
+      "pt": "Criar slot",
+      "en": "Create slot",
+      "es": "Crear slot"
+    },
+    {
+      "pt": "Substituir slot",
+      "en": "Replace slot",
+      "es": "Reemplazar slot"
+    },
+    {
+      "pt": "↑ ↓  Revisar lista",
+      "en": "↑ ↓  Review list",
+      "es": "↑ ↓  Revisar lista"
+    },
+    {
+      "pt": "NOVO · PRONTO PARA RESTAURAR",
+      "en": "NEW · READY TO RESTORE",
+      "es": "NUEVO · LISTO PARA RESTAURAR"
+    },
+    {
+      "pt": "EXTERNO · IMPORTAR",
+      "en": "EXTERNAL · IMPORT",
+      "es": "EXTERNO · IMPORTAR"
+    },
+    {
+      "pt": "IMPORTADO · JÁ RESTAURADO",
+      "en": "IMPORTED · ALREADY RESTORED",
+      "es": "IMPORTADO · YA RESTAURADO"
+    },
+    {
+      "pt": "IMPORTADO · SUA CONTA",
+      "en": "IMPORTED · YOUR ACCOUNT",
+      "es": "IMPORTADO · TU CUENTA"
+    },
+    {
+      "pt": "PRONTO PARA RESTAURAR",
+      "en": "READY TO RESTORE",
+      "es": "LISTO PARA RESTAURAR"
+    },
+    {
+      "pt": "Já adaptado à sua conta. Restaure esta cópia para aplicar o progresso.",
+      "en": "Already adapted to your account. Restore this copy to apply the progress.",
+      "es": "Ya adaptado a tu cuenta. Restaura esta copia para aplicar el progreso."
+    },
+    {
+      "pt": "Importar {0} saves",
+      "en": "Import {0} saves",
+      "es": "Importar {0} saves"
+    },
+    {
+      "pt": "Restaurar {0} saves",
+      "en": "Restore {0} saves",
+      "es": "Restaurar {0} saves"
+    },
+    {
+      "pt": "Os saves serão adaptados à sua conta. Depois, confirme a restauração das novas cópias.",
+      "en": "The saves will be adapted to your account. Then confirm restoration of the new copies.",
+      "es": "Los saves se adaptarán a tu cuenta. Después, confirma la restauración de las nuevas copias."
+    },
+    {
+      "pt": "Os slots listados serão restaurados, um por vez. Se houver falha, os próximos não serão alterados.",
+      "en": "The listed slots will be restored one at a time. If one fails, the remaining slots will not be changed.",
+      "es": "Los slots se restaurarán uno por uno. Si alguno falla, los siguientes no se modificarán."
+    },
+    {
+      "pt": "{0} backups concluídos.",
+      "en": "{0} backups completed.",
+      "es": "{0} backups completados."
+    },
+    {
+      "pt": "{0} de {1} backups concluídos. Operação interrompida em {2}.",
+      "en": "{0} of {1} backups completed. Operation stopped at {2}.",
+      "es": "{0} de {1} backups completados. Operación detenida en {2}."
+    },
+    {
+      "pt": "{0} saves restaurados.",
+      "en": "{0} saves restored.",
+      "es": "{0} saves restaurados."
+    },
+    {
+      "pt": "{0} de {1} saves restaurados. Operação interrompida em {2}.",
+      "en": "{0} of {1} saves restored. Operation stopped at {2}.",
+      "es": "{0} de {1} saves restaurados. Operación detenida en {2}."
+    },
+    {
+      "pt": "{0} saves prontos para restaurar. As novas cópias estão selecionadas.",
+      "en": "{0} saves ready to restore. The new copies are selected.",
+      "es": "{0} saves listos para restaurar. Las nuevas copias están seleccionadas."
+    },
+    {
+      "pt": "{0} de {1} saves importados. Operação interrompida em {2}.",
+      "en": "{0} of {1} saves imported. Operation stopped at {2}.",
+      "es": "{0} de {1} saves importados. Operación detenida en {2}."
+    },
+    {
+      "pt": "Selecionar",
+      "en": "Select",
+      "es": "Seleccionar"
+    },
+    {
+      "pt": "Verificando atualizações…",
+      "en": "Checking for updates…",
+      "es": "Buscando actualizaciones…"
+    },
+    {
+      "pt": "Nenhuma versão mais nova disponível.",
+      "en": "No newer version available.",
+      "es": "No hay una versión más reciente."
+    },
+    {
+      "pt": "Disponível: {0} · GitHub Releases",
+      "en": "Available: {0} · GitHub Releases",
+      "es": "Disponible: {0} · GitHub Releases"
+    },
+    {
+      "pt": "Nenhum Release público disponível.",
+      "en": "No public release available.",
+      "es": "No hay una versión pública disponible."
+    },
+    {
+      "pt": "Verificação adiada. Tentaremos novamente.",
+      "en": "Check deferred. We will retry later.",
+      "es": "Comprobación aplazada. Se reintentará más tarde."
+    },
+    {
+      "pt": "Não foi possível verificar atualizações.",
+      "en": "Could not check for updates.",
+      "es": "No se pudieron buscar actualizaciones."
+    },
+    {
+      "pt": "Atualizações ainda não verificadas.",
+      "en": "Updates have not been checked yet.",
+      "es": "Aún no se han buscado actualizaciones."
+    },
+    {
+      "pt": "Nova versão: {0}. Disponível nos Releases do GitHub.",
+      "en": "New version: {0}. Available on GitHub Releases.",
+      "es": "Nueva versión: {0}. Disponible en GitHub Releases."
+    },
+    {
+      "pt": "Exportar ZIP",
+      "en": "Export ZIP",
+      "es": "Exportar ZIP"
+    },
+    {
+      "pt": "Selecionar todos",
+      "en": "Select all",
+      "es": "Seleccionar todos"
+    },
+    {
+      "pt": "SAVES / EXPORTAR ZIP",
+      "en": "SAVES / EXPORT ZIP",
+      "es": "SAVES / EXPORTAR ZIP"
+    },
+    {
+      "pt": "EXPORTAR PARA COMPARTILHAR",
+      "en": "EXPORT TO SHARE",
+      "es": "EXPORTAR PARA COMPARTIR"
+    },
+    {
+      "pt": "Criar ZIP",
+      "en": "Create ZIP",
+      "es": "Crear ZIP"
+    },
+    {
+      "pt": "Criando e verificando ZIP… {0}%",
+      "en": "Creating and verifying ZIP… {0}%",
+      "es": "Creando y verificando ZIP… {0}%"
+    },
+    {
+      "pt": "ZIP criado em {0}: {1}",
+      "en": "ZIP created on {0}: {1}",
+      "es": "ZIP creado en {0}: {1}"
+    },
+    {
+      "pt": "Exportação cancelada. Nenhum ZIP incompleto foi publicado.",
+      "en": "Export cancelled. No incomplete ZIP was published.",
+      "es": "Exportación cancelada. No se ha publicado ningún ZIP incompleto."
+    },
+    {
+      "pt": "Não foi possível exportar o ZIP.",
+      "en": "Could not export the ZIP.",
+      "es": "No se pudo exportar el ZIP."
+    },
+    {
+      "pt": "Prévia: um ZIP com {0} slots seria criado em {1}.",
+      "en": "Preview: a ZIP with {0} slots would be created in {1}.",
+      "es": "Vista previa: se crearía un ZIP con {0} slots en {1}."
+    },
+    {
+      "pt": "O ZIP está incompleto, danificado ou não é compatível.",
+      "en": "The ZIP is incomplete, damaged or incompatible.",
+      "es": "El ZIP está incompleto, dañado o no es compatible."
+    },
+    {
+      "pt": "Tamanho dos saves",
+      "en": "Save data size",
+      "es": "Tamaño de los datos guardados"
+    },
+    {
+      "pt": "Os metadados serão recuperados da cópia antes de criar o slot.",
+      "en": "Metadata will be recovered from the copy before creating the slot.",
+      "es": "Los metadatos se recuperarán de la copia antes de crear la ranura."
+    },
+    {
+      "pt": "Não foi possível obter os metadados completos deste save. Nenhum backup incompleto foi publicado. Consulte backup.log.",
+      "en": "Could not obtain complete save metadata. No incomplete backup was published. Check backup.log.",
+      "es": "No se pudieron obtener los metadatos completos. No se publicó ninguna copia incompleta. Consulta backup.log."
+    },
+    {
+      "pt": "Não foi possível ler os metadados internos deste backup. Nenhum slot foi criado. Consulte backup.log.",
+      "en": "Could not read the internal metadata of this backup. No slot was created. Check backup.log.",
+      "es": "No se pudieron leer los metadatos internos de esta copia. No se creó ninguna ranura. Consulta backup.log."
+    },
+    {
+      "pt": "Sem conexão com o GitHub. Tentaremos novamente.",
+      "en": "Unable to connect to GitHub. We will try again.",
+      "es": "No se pudo conectar con GitHub. Lo intentaremos de nuevo."
+    },
+    {
+      "pt": "A consulta ao GitHub demorou demais. Tentaremos novamente.",
+      "en": "GitHub request timed out. We will try again.",
+      "es": "La consulta a GitHub tardó demasiado. Lo intentaremos de nuevo."
+    },
+    {
+      "pt": "Falha na conexão segura. Confira a data e a hora do console.",
+      "en": "Secure connection failed. Check the console date and time.",
+      "es": "Falló la conexión segura. Revisa la fecha y la hora de la consola."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "ageLevel": {
+    "US": 0,
+    "default": 0
+  },
+  "applicationCategoryType": 0,
+  "applicationDrmType": "standard",
+  "attribute": 536870912,
+  "attribute2": 0,
+  "attribute3": 4,
+  "contentId": "UP0000-PPSA42702_00-SAVETOOLMANAGER0",
+  "contentVersion": "01.001.001",
+  "downloadDataSize": 0,
+  "localizedParameters": {
+    "defaultLanguage": "en-US",
+    "en-US": {
+      "titleName": "Save Tool Manager"
+    },
+    "pt-BR": {
+      "titleName": "Save Tool Manager"
+    },
+    "es-ES": {
+      "titleName": "Save Tool Manager"
+    }
+  },
+  "masterVersion": "01.00",
+  "titleId": "PPSA42702",
+  "conceptId": "42702",
+  "contentBadgeType": 1,
+  "userDefinedParam1": 0,
+  "userDefinedParam2": 0,
+  "userDefinedParam3": 0,
+  "userDefinedParam4": 0
+}

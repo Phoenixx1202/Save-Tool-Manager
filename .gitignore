@@ -48,3 +48,9 @@
 
 # Keep Assets and their .meta files (except the excluded Editor folder),
 # Assets/Plugins binaries, Packages manifests/lockfile and ProjectSettings.
+
+# Internal documentation kept locally
+/SAVES.md
+/RELEASES.md
+/UNITY_PREVIEW.md
+/USB_LAYOUT.txt

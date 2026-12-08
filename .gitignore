@@ -42,9 +42,8 @@
 /PRX/**/bin/
 /PRX/**/obj/
 
-# Local prototype dependencies and server logs; keep prototype/dist sources
-/prototype/node_modules/
-/prototype/*.log
+# Local visual prototype (not part of the public project)
+/prototype/
 
 # Keep Assets and their .meta files (except the excluded Editor folder),
 # Assets/Plugins binaries, Packages manifests/lockfile and ProjectSettings.
